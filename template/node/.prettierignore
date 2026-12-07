@@ -1,0 +1,10 @@
+dist
+coverage
+playwright-report
+test-results
+.features-gen
+.agents
+build
+specification
+*.adoc
+*.md
