@@ -66,7 +66,7 @@ def pytest_bdd_apply_tag(tag: str, function: Callable[..., Any]) -> bool | None:
 Pull Request steps (job `check` of the pull request template):
 
 ```yaml
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - run: uv run poe check
       # BDT only:
@@ -76,7 +76,7 @@ Pull Request steps (job `check` of the pull request template):
 Release Build steps:
 
 ```yaml
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - run: uv run poe check
       - run: test "$(uv version --short)" = "${{ needs.verify.outputs.version }}"

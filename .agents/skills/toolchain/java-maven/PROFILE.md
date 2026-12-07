@@ -88,7 +88,7 @@ class RunAcceptanceTest {}
 Pull Request steps (job `check` of the pull request template):
 
 ```yaml
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -101,7 +101,7 @@ Pull Request steps (job `check` of the pull request template):
 Release Build steps:
 
 ```yaml
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"

@@ -71,11 +71,13 @@ func TestAcceptance(t *testing.T) {
 Pull Request steps (job `check` of the pull request template):
 
 ```yaml
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: golangci/golangci-lint-action@v8
-      - uses: arduino/setup-task@v2
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          install-only: true
+      - uses: arduino/setup-task@v3
         with:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
@@ -87,18 +89,20 @@ Pull Request steps (job `check` of the pull request template):
 Release Build steps:
 
 ```yaml
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: golangci/golangci-lint-action@v8
-      - uses: arduino/setup-task@v2
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          install-only: true
+      - uses: arduino/setup-task@v3
         with:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - run: task typecheck format-check test validate-specs
       # BDT only:
       - run: task bdt
-      - uses: goreleaser/goreleaser-action@v6
+      - uses: goreleaser/goreleaser-action@v7
         with:
           version: "~> v2"
           args: release --clean --skip=publish
