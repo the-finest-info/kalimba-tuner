@@ -41,6 +41,7 @@ Load the [environment](../environment/SKILL.md) skill before running the first c
 | [python-uv](python-uv/PROFILE.md) | `pyproject.toml` + `uv.lock` |
 | [python-poetry](python-poetry/PROFILE.md) | `pyproject.toml` + `poetry.lock` |
 | [go-task](go-task/PROFILE.md) | `go.mod` + `Taskfile.yml` |
+| [swift-spm](swift-spm/PROFILE.md) | `Package.swift` + `Makefile` |
 | [java-maven](java-maven/PROFILE.md) | `pom.xml` |
 | [java-gradle](java-gradle/PROFILE.md) | `build.gradle(.kts)` / `settings.gradle(.kts)` |
 | [node-npm](node-npm/PROFILE.md) | `package.json` + `package-lock.json` |

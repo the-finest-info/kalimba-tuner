@@ -87,11 +87,11 @@ class RunAcceptanceTest {}
 Pull Request steps (job `check` of the pull request template):
 
 ```yaml
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew check
       # BDT only:
       - run: ./gradlew bdt
@@ -100,11 +100,11 @@ Pull Request steps (job `check` of the pull request template):
 Release Build steps (the version check is a block scalar: `version: ` in a plain scalar is not valid YAML):
 
 ```yaml
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew check
       - run: |
           test "$(./gradlew -q properties --property version | sed -n 's/^version: //p')" = "${{ needs.verify.outputs.version }}"

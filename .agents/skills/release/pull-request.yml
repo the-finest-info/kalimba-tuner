@@ -14,7 +14,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Pull Request steps of the toolchain profile: set up the toolchain, run the check task,
       # with BDT the bdt task.
       # BDT: the reports, also when scenarios failed, as a job artifact to look at
@@ -23,11 +23,11 @@ jobs:
         run: |
           .agents/skills/spec-system/bin/validate-specs -test-report build/bdt/cucumber.json
           .agents/skills/spec-system/bin/validate-specs -trace-report -results build/bdt/cucumber.json
-      - uses: thst71/release-actions/render-docs@7e4daefa8a915c28fd06bcd6f6a5bc77b1f27217 # v0.2.0
+      - uses: the-finest-info/release-actions/render-docs@7e4daefa8a915c28fd06bcd6f6a5bc77b1f27217 # v0.2.0
         if: always() && hashFiles('build/bdt/cucumber.json') != ''
         with:
           version: pr-${{ github.event.pull_request.number }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && hashFiles('build/bdt/cucumber.json') != ''
         with:
           name: bdt-reports
