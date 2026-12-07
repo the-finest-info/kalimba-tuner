@@ -1,1 +1,0 @@
-"""__PROJECT__ greets."""
