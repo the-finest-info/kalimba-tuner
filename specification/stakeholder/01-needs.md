@@ -34,3 +34,6 @@
     USB microphone) in the settings.
 16. When the app starts, it shows the splash screen `splash-screen.png`
     ([§3.4](03-evidence.md)).
+17. Every release carries the app: I download it from the release page and install it on my
+    Mac, without building it myself. The release is the only way the app is published; not
+    through the App Store.

@@ -7,5 +7,5 @@
 4. The app works offline: no network access; audio is analysed while it is recorded and never
    saved; only the settings are kept.
 5. Its texts are in English.
-6. I build the app on my Mac for my own use; releases publish only the documentation, not the
-   app.
+6. The release pipeline builds the app and publishes it with the release, next to the
+   documentation (§1.17). I can still build it on my Mac for myself.
