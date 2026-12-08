@@ -13,6 +13,7 @@ let package = Package(
     .executableTarget(name: "KalimbaTuner", dependencies: ["TunerCore", "TunerAudio"]),
     .target(name: "TunerTestSupport"),
     .testTarget(name: "TunerCoreTests", dependencies: ["TunerCore", "TunerTestSupport"]),
+    .testTarget(name: "TunerAudioTests", dependencies: ["TunerAudio", "TunerTestSupport"]),
     .testTarget(name: "BlackboxTests"),
   ]
 )

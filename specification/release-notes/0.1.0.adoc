@@ -13,6 +13,8 @@ Built with agent-skills v0.11.0.
 * The guided tuning: left to right, tuned after a second within ±5 cents (across plucks),
   select, previous, skip, the adjustment hint and the results for the summary (<<US-1.1>>,
   <<FR-1.1>>, <<FR-1.2>>, <<FR-1.3>>, <<FR-1.4>>, <<FR-2.2>>, <<FR-2.4>>).
+* Sound from the chosen audio input or an audio file; the audio inputs of the Mac with the
+  built-in microphone as the fallback (<<US-2.3>>, <<FR-2.1>>, <<FR-2.5>>, <<FR-3.4>>).
 
 === Documentation
 

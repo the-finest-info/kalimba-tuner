@@ -5,6 +5,8 @@ included:
 disabled_rules:
   # swift format writes trailing commas in multi-line collections
   - trailing_comma
+  # swift format puts the brace of a wrapped signature on its own line
+  - opening_brace
 identifier_name:
   # the signal processing uses the names of its formulas (x, t, p)
   min_length: 1
