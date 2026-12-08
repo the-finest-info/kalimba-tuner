@@ -11,7 +11,8 @@ let package = Package(
     .target(name: "TunerCore", resources: [.copy("Resources/kalimba-keys.json")]),
     .target(name: "TunerAudio", dependencies: ["TunerCore"]),
     .executableTarget(name: "KalimbaTuner", dependencies: ["TunerCore", "TunerAudio"]),
-    .testTarget(name: "TunerCoreTests", dependencies: ["TunerCore"]),
+    .target(name: "TunerTestSupport"),
+    .testTarget(name: "TunerCoreTests", dependencies: ["TunerCore", "TunerTestSupport"]),
     .testTarget(name: "BlackboxTests"),
   ]
 )

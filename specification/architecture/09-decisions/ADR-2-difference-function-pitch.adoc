@@ -12,8 +12,10 @@ along. The measurement has to be precise to about 1 cent between F3 (175 Hz) and
 .Decision
 The difference function of YIN, normalised by the energy of the two compared segments (as in
 the McLeod pitch method), searched only in a band of periods around the current key's target:
-its minimum in the band, refined by parabolic interpolation, gives the period. Readings below a
-level or above an aperiodicity threshold are dropped. The band (a few semitones each way) keeps
+its minimum in the band, refined by parabolic interpolation, gives the period. A low-pass filter
+at a small multiple of the target comes first: an inharmonic overtone does not repeat with the
+fundamental's period and would shift the minimum by tens of cents. Readings below a level or
+above an aperiodicity threshold are dropped. The band (a few semitones each way) keeps
 octave errors and neighbouring tines out; YIN's cumulative normalisation, which needs all
 periods from one sample upwards, is not used.
 

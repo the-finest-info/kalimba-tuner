@@ -11,7 +11,7 @@ As the owner, I want the deviation measured to about a cent, so that I can trust
 . Silence, noise and tones outside the band give no reading.
 
 .Technical tasks
-. `PitchDetector`, `PitchReading` in `TunerCore`; `windowSize`, `minimumLevel`, `searchSemitones`, `aperiodicityThreshold` in `TunerConfiguration`.
+. `PitchDetector`, `PitchReading` in `TunerCore`; `windowSize`, `minimumLevel`, `searchSemitones`, `aperiodicityThreshold`, `lowPassFactor` in `TunerConfiguration`.
 . `TunerTestSupport`: sine and kalimba-like tone generator, white noise.
 
 .Test criteria

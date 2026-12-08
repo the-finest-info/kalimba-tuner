@@ -8,6 +8,8 @@ Built with agent-skills v0.11.0.
   the owner's Mac (<<US-4.1>>, <<NFR-2>>).
 * The 21 keys of the owner's kalimba with their engraved labels, and their targets from the
   reference pitch in equal temperament (<<US-2.1>>, <<FR-2.3>>, <<FR-3.2>>).
+* Pitch measurement within 1 cent from F3 to E6, also with the inharmonic overtones of a tine;
+  silence and noise give no reading (<<US-2.2>>, <<FR-2.1>>, <<NFR-5>>).
 
 === Documentation
 

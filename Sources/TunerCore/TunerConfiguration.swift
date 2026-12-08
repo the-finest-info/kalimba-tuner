@@ -17,6 +17,8 @@ public struct TunerConfiguration: Sendable, Equatable {
   public var searchSemitones: Double
   /// Normalised difference above which a sound has no clear pitch (TS-2.2).
   public var aperiodicityThreshold: Double
+  /// Cut-off of the detector's low-pass filter as a multiple of the target (TS-2.2).
+  public var lowPassFactor: Double
   /// Samples the waveform shows (TS-3.1).
   public var waveformSamples: Int
   /// Length of the reference tone in seconds (FR-3.3).
@@ -40,6 +42,7 @@ public struct TunerConfiguration: Sendable, Equatable {
     minimumLevel: 0.005,
     searchSemitones: 3,
     aperiodicityThreshold: 0.25,
+    lowPassFactor: 2,
     waveformSamples: 2048,
     toneSeconds: 2,
     toneAmplitude: 0.3,
