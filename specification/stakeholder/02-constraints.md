@@ -8,4 +8,6 @@
    saved; only the settings are kept.
 5. Its texts are in English.
 6. The release pipeline builds the app and publishes it with the release, next to the
-   documentation (§1.17). I can still build it on my Mac for myself.
+   documentation (§1.17). I can still build it on my Mac for myself. For now the published app
+   has no Developer ID signature: macOS asks once to allow it (System Settings > Privacy &
+   Security > Open Anyway).

@@ -16,8 +16,16 @@ Configuration and Resources concepts.
   configuration and runs `BlackboxTests` with `BLACKBOX_COMMAND`; `dist` builds `-c release` for arm64 and assembles
   `dist/KalimbaTuner.app`: the executable, `Info.plist` from `Support/Info.plist` (bundle
   identifier, minimum system 14.0, version from the latest tag (0.0.0 before the first), build number from the commit count,
-  `NSMicrophoneUsageDescription`), the resources, ad hoc signed. Releases do not publish it.
+  `NSMicrophoneUsageDescription`), the resources, ad hoc signed, and zips it to
+  `dist/KalimbaTuner-<version>.zip` (`ditto -c -k --keepParent`, which keeps the bundle and its
+  signature). `make dist VERSION=<version>` sets the version from outside.
+* Release (`.github/workflows/release.yml`): the job `build` checks out the whole history (for
+  the build number), runs `make dist VERSION=<tag version>` after the quality gate and uploads
+  the zip as the artifact `dist`; the job `publish` downloads it by name into `artifacts/dist`
+  and attaches `artifacts/dist/*.zip` next to the documentation. No Developer ID signature, no
+  notarisation.
 * No network code and no file writing besides the settings (UserDefaults); all texts English.
 
 Checked by `ResourceLocatorTests` (unit): every resource is found in a test run; by the quality
-gate (`make check`) and `make blackbox`; the bundle by `make dist` and starting it by hand.
+gate (`make check`) and `make blackbox`; the bundle by `make dist` and starting it by hand; the published zip by the release run and a
+download of it.

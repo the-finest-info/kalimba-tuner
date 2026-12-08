@@ -1,0 +1,15 @@
+== Release v0.2.0 (2026-12-08)
+
+Built with agent-skills v0.11.0.
+
+=== Features
+
+* Every release carries the app: `KalimbaTuner-<version>.zip` unpacks to `KalimbaTuner.app`
+  with the release version, ad hoc signed; without a Developer ID signature macOS asks once to
+  allow it (Open Anyway). `make dist` builds the same zip on the owner's Mac (<<US-4.3>>,
+  <<NFR-6>>).
+
+=== Documentation
+
+* Stakeholder input: the app is published with every release, not through the App Store; no
+  Developer ID signing for now (`SPEC.md` §1.17, §2.6, §4.4).

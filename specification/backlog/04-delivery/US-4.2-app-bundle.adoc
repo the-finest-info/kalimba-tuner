@@ -8,7 +8,6 @@ As the owner, I want one command to build the app, so that I can start it like a
 
 .Acceptance criteria
 . `make dist` builds `dist/KalimbaTuner.app` (arm64, macOS 14, ad hoc signed) with the resources and the microphone usage description.
-. Releases publish no app.
 
 .Technical tasks
 . `Support/Info.plist`, the `dist` target in the `Makefile`.

@@ -25,8 +25,9 @@ blackbox:
 validate-specs:
 	.agents/skills/spec-system/bin/validate-specs
 
-# The app on the owner's Mac (NFR-6); releases do not publish it. The version is the latest tag,
-# 0.0.0 before the first; the build number counts the commits.
+# The app and its zip (NFR-6), on the owner's Mac and in the release. The version is the latest
+# tag (0.0.0 before the first) unless `make dist VERSION=<version>` sets it; the build number
+# counts the commits.
 VERSION := $(or $(patsubst v%,%,$(shell git describe --tags --abbrev=0 2>/dev/null)),0.0.0)
 BUILD := $(shell git rev-list --count HEAD)
 
@@ -39,3 +40,5 @@ dist:
 	cp Sources/KalimbaTuner/Resources/* Sources/TunerCore/Resources/* dist/KalimbaTuner.app/Contents/Resources/
 	sed -e 's/__VERSION__/$(VERSION)/' -e 's/__BUILD__/$(BUILD)/' Support/Info.plist >dist/KalimbaTuner.app/Contents/Info.plist
 	codesign --force --sign - dist/KalimbaTuner.app
+	rm -f dist/KalimbaTuner-*.zip
+	cd dist && ditto -c -k --keepParent KalimbaTuner.app KalimbaTuner-$(VERSION).zip
