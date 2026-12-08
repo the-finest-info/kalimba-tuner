@@ -1,0 +1,22 @@
+[[US-2.1]]
+=== US-2.1 Know the keys and their targets
+
+Effort:: 3 h +
+Traces to:: <<TS-2.1>>, <<FR-2.1>>, <<FR-2.3>>, <<FR-3.2>>
+
+As the owner, I want every key to have its engraved label and a target from the reference pitch, so that the app compares my tines with the right notes.
+
+.Acceptance criteria
+. `KalimbaLayout.bundled` has the 21 keys of SPEC.md §3.2.
+. Targets follow the reference pitch (F3 174.61 Hz and E6 1318.51 Hz at 440 Hz).
+. Broken layouts are rejected.
+
+.Technical tasks
+. `NoteLetter`, `Note`, `Key`, `KalimbaLayout`, `Cents` in `TunerCore`; resource `kalimba-keys.json`.
+. `referencePitchDefault` and `referencePitchRange` in `TunerConfiguration`.
+
+.Test criteria
+* Unit test: `NoteTests`, `CentsTests`, `KalimbaLayoutTests` (bundled layout equals the stakeholder file, rejections, labels of positions 21 and 12).
+* Component test: none; value types only.
+* Integration test: the bundled resource is read from the package.
+* Blackbox test: none; no user journey of its own.

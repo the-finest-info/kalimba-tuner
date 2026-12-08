@@ -1,0 +1,20 @@
+[[US-4.2]]
+=== US-4.2 Build the app on my Mac
+
+Effort:: 3 h +
+Traces to:: <<TS-4.1>>, <<NFR-6>>, <<NFR-3>>, <<NFR-1>>
+
+As the owner, I want one command to build the app, so that I can start it like any other Mac app and allow the microphone.
+
+.Acceptance criteria
+. `make dist` builds `dist/KalimbaTuner.app` (arm64, macOS 14, ad hoc signed) with the resources and the microphone usage description.
+. Releases publish no app.
+
+.Technical tasks
+. `Support/Info.plist`, the `dist` target in the `Makefile`.
+
+.Test criteria
+* Unit test: none; packaging only.
+* Component test: none.
+* Integration test: none.
+* Blackbox test: none automated; the built app is started by hand (macOS asks for the microphone).

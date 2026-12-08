@@ -6,4 +6,10 @@
 User stories of kalimba-tuner; each traces to the technical specification and the requirements it
 implements.
 
-include::specification/backlog/01-greeting/index.adoc[]
+include::specification/backlog/01-tuning-session/index.adoc[]
+
+include::specification/backlog/02-pitch/index.adoc[]
+
+include::specification/backlog/03-app/index.adoc[]
+
+include::specification/backlog/04-delivery/index.adoc[]

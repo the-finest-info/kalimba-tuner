@@ -1,0 +1,23 @@
+[[US-1.1]]
+=== US-1.1 Run the tuning session
+
+Effort:: 6 h +
+Traces to:: <<TS-1.1>>, <<FR-1.1>>, <<FR-1.2>>, <<FR-1.3>>, <<FR-1.4>>, <<FR-2.2>>, <<FR-2.4>>
+
+As the owner, I want the app to lead me through the keys and move on when a key is in tune, so that I tune all 21 keys without bookkeeping.
+
+.Acceptance criteria
+. The session starts at position 1 and advances to the right when a key is tuned or skipped; after position 21 it is finished.
+. A key is tuned after `holdSeconds` of readings within ±`toleranceCents`, counted across plucks; a reading out of tolerance starts again, silence neither counts nor resets.
+. Select, previous (no change on position 1), skip and restart behave as TS-1.1 describes.
+. The hint is `lengthen` above and `shorten` below the tolerance, none otherwise.
+
+.Technical tasks
+. `TuningSession`, `KeyResult`, `SessionEvent`, `AdjustmentHint` in `TunerCore`.
+. `toleranceCents` and `holdSeconds` in `TunerConfiguration`.
+
+.Test criteria
+* Unit test: `TuningSessionTests` with timestamped readings: order, hold across plucks with silence, reset, single reading, ±5/±5.1 cents, hint, select, previous on position 1, skip, finish, restart, change of reference pitch.
+* Component test: none; the session has no collaborators.
+* Integration test: none; no persistence.
+* Blackbox test: covered by US-3.1 (tuning journey).

@@ -1,0 +1,20 @@
+[[US-3.4]]
+=== US-3.4 Tune on the picture of my kalimba
+
+Effort:: 6 h +
+Traces to:: <<TS-3.2>>, <<FR-3.1>>, <<FR-3.2>>, <<FR-2.4>>, <<FR-3.4>>, <<FR-1.3>>
+
+As the owner, I want to tune on the picture of my kalimba, so that I always see which tine to pluck and how to adjust it.
+
+.Acceptance criteria
+. The picture shows the current, tuned and skipped tines; clicking a tine selects it, clicking the current one plays the tone.
+. The panel shows the label, the deviation meter, the hint and the waveform, and the buttons work.
+
+.Technical tasks
+. `TuningView`, `KalimbaPictureView`, `KeyLabelView`, `DeviationMeterView`, `WaveformView`, `HintText`, `TineGeometry` in `KalimbaTuner`; resources `kalimba-picture-bg.png`, `tine-geometry.json`.
+
+.Test criteria
+* Unit test: `TineGeometryTests` (21 tines, ordered, inside the image, not overlapping), `KeyLabelTests`, `HintTextTests`.
+* Component test: none; no UI test tool (ADR-3); checked by hand in the built app.
+* Integration test: the resources load (`ResourceLocatorTests`, US-4.1).
+* Blackbox test: none; the views are outside the headless mode.

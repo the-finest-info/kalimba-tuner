@@ -1,0 +1,22 @@
+[[US-4.1]]
+=== US-4.1 Build the tuner as a Swift package
+
+Effort:: 4 h +
+Traces to:: <<TS-4.1>>, <<NFR-1>>, <<NFR-2>>, <<NFR-4>>
+
+As the developer, I want the project built with the swift-spm toolbox, so that the gate, the tests and CI run with the contract tasks.
+
+.Acceptance criteria
+. `Package.swift` with the targets of TS-4.1; the Go template is gone.
+. `make check` (typecheck, lint, format-check, test, validate-specs) and `make blackbox` run; the workflows run them on the self-hosted Mac runner.
+. `AGENTS.md` names the `swift-spm` component, the runner and the test hooks.
+
+.Technical tasks
+. `Package.swift`, `Makefile`, `.swiftlint.yml`, `.gitignore`; `TunerConfiguration`, `ResourceLocator`.
+. Workflows: `pull-request.yml` and the build job of `release.yml` on `[self-hosted, macOS]`.
+
+.Test criteria
+* Unit test: `ResourceLocatorTests` (every resource is found).
+* Component test: none.
+* Integration test: none.
+* Blackbox test: `make blackbox` runs (journey from US-3.1).

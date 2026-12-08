@@ -1,0 +1,21 @@
+[[US-3.5]]
+=== US-3.5 Splash screen, settings and summary
+
+Effort:: 4 h +
+Traces to:: <<TS-3.4>>, <<FR-3.5>>, <<FR-2.3>>, <<FR-2.5>>, <<FR-1.4>>
+
+As the owner, I want a splash screen, my settings kept and a summary at the end, so that the app starts nicely, remembers me and tells me the result.
+
+.Acceptance criteria
+. The splash screen shows for `splashSeconds`, then the tuning view.
+. Reference pitch and audio input are changed in the settings and kept.
+. The summary lists all keys after the last one; "Tune again" restarts.
+
+.Technical tasks
+. `SplashView`, `SettingsView`, `SummaryView` in `KalimbaTuner`; resource `splash-screen.png`; `splashSeconds` in `TunerConfiguration`.
+
+.Test criteria
+* Unit test: `AppSettingsTests` (default, clamping, persistence).
+* Component test: `AppModelTests` hides the splash after the configured time and shows the summary when finished.
+* Integration test: none.
+* Blackbox test: none; the views are outside the headless mode.

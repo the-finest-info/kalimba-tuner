@@ -1,0 +1,21 @@
+[[US-3.3]]
+=== US-3.3 Connect sound, session and views
+
+Effort:: 5 h +
+Traces to:: <<TS-3.1>>, <<FR-1.1>>, <<FR-1.3>>, <<FR-2.1>>, <<FR-3.3>>, <<FR-3.4>>
+
+As the owner, I want what I pluck to show up at once and the session to follow, so that tuning feels immediate.
+
+.Acceptance criteria
+. Samples from the source reach the detector and the session; the model publishes deviation, hint, current key, results and waveform.
+. Readings during the tone and `toneMuteSeconds` after it are dropped.
+. The commands change the session and the published state.
+
+.Technical tasks
+. `AppModel`, `AppSettings`, `SettingsStore` in `KalimbaTuner`; `waveformSamples`, `toneMuteSeconds` in `TunerConfiguration`.
+
+.Test criteria
+* Unit test: none beyond the session.
+* Component test: `AppModelTests` with a fake source, a fake tone player and an in-memory store: advance on an in-tune tone, deviation and hint on a sharp tone, muting, commands.
+* Integration test: none.
+* Blackbox test: covered by US-3.1 for the pipeline.
