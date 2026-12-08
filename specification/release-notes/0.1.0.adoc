@@ -17,6 +17,7 @@ Built with agent-skills v0.11.0.
   built-in microphone as the fallback (<<US-2.3>>, <<FR-2.1>>, <<FR-2.5>>, <<FR-3.4>>).
 * A headless mode tunes an audio file and prints its events, the hook of the blackbox tests
   (<<US-3.1>>, <<FR-1.1>>, <<FR-1.2>>, <<FR-2.1>>).
+* The reference tone: a sine of the current target with short fades (<<US-3.2>>, <<FR-3.3>>).
 
 === Documentation
 
