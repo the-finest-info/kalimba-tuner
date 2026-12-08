@@ -1,0 +1,10 @@
+included:
+  - Package.swift
+  - Sources
+  - Tests
+disabled_rules:
+  # swift format writes trailing commas in multi-line collections
+  - trailing_comma
+identifier_name:
+  # the signal processing uses the names of its formulas (x, t, p)
+  min_length: 1

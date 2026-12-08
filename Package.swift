@@ -1,0 +1,17 @@
+// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+  name: "kalimba-tuner",
+  platforms: [.macOS(.v14)],
+  products: [
+    .executable(name: "KalimbaTuner", targets: ["KalimbaTuner"])
+  ],
+  targets: [
+    .target(name: "TunerCore", resources: [.copy("Resources/kalimba-keys.json")]),
+    .target(name: "TunerAudio", dependencies: ["TunerCore"]),
+    .executableTarget(name: "KalimbaTuner", dependencies: ["TunerCore", "TunerAudio"]),
+    .testTarget(name: "TunerCoreTests", dependencies: ["TunerCore"]),
+    .testTarget(name: "BlackboxTests"),
+  ]
+)

@@ -1,7 +1,13 @@
 == Release v0.1.0 (unreleased)
 
-Built with agent-skills v0.9.0.
+Built with agent-skills v0.11.0.
 
 === Features
 
-* Greets the world, or the name it is given (<<US-1.1>>, <<FR-1.1>>).
+* The tuner is a Swift package with the contract tasks of the `swift-spm` toolbox; CI runs on
+  the owner's Mac (<<US-4.1>>, <<NFR-2>>).
+
+=== Documentation
+
+* Stakeholder input (`SPEC.md` §1-§4), requirements, architecture overview (`architecture-web.adoc`),
+  technical specification and backlog of the kalimba tuner.

@@ -1,5 +1,7 @@
-/kalimba-tuner
+.build
+.swiftpm
 build
+dist
 test-report.adoc
 traceability-report.adoc
 dist-docs
