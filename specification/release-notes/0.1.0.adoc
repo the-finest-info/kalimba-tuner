@@ -28,6 +28,9 @@ Built with agent-skills v0.11.0.
 * The splash screen at start, the settings window (reference pitch, audio input) and the
   summary of all keys with "Tune again" (<<US-3.5>>, <<FR-3.5>>, <<FR-2.3>>, <<FR-2.5>>,
   <<FR-1.4>>).
+* `make dist` builds `dist/KalimbaTuner.app` on the owner's Mac (arm64, macOS 14, ad hoc
+  signed, with the microphone usage description); releases publish no app (<<US-4.2>>,
+  <<NFR-6>>, <<NFR-3>>, <<NFR-1>>).
 
 === Documentation
 

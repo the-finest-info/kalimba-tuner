@@ -15,7 +15,7 @@ Configuration and Resources concepts.
 * `Makefile`: the contract tasks of the `swift-spm` profile; `blackbox` builds the app in the release
   configuration and runs `BlackboxTests` with `BLACKBOX_COMMAND`; `dist` builds `-c release` for arm64 and assembles
   `dist/KalimbaTuner.app`: the executable, `Info.plist` from `Support/Info.plist` (bundle
-  identifier, minimum system 14.0, version from `git describe`,
+  identifier, minimum system 14.0, version from the latest tag (0.0.0 before the first), build number from the commit count,
   `NSMicrophoneUsageDescription`), the resources, ad hoc signed. Releases do not publish it.
 * No network code and no file writing besides the settings (UserDefaults); all texts English.
 

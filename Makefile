@@ -24,3 +24,18 @@ blackbox:
 
 validate-specs:
 	.agents/skills/spec-system/bin/validate-specs
+
+# The app on the owner's Mac (NFR-6); releases do not publish it. The version is the latest tag,
+# 0.0.0 before the first; the build number counts the commits.
+VERSION := $(or $(patsubst v%,%,$(shell git describe --tags --abbrev=0 2>/dev/null)),0.0.0)
+BUILD := $(shell git rev-list --count HEAD)
+
+.PHONY: dist
+dist:
+	swift build -c release --arch arm64
+	rm -rf dist/KalimbaTuner.app
+	mkdir -p dist/KalimbaTuner.app/Contents/MacOS dist/KalimbaTuner.app/Contents/Resources
+	cp "$$(swift build -c release --arch arm64 --show-bin-path)/KalimbaTuner" dist/KalimbaTuner.app/Contents/MacOS/
+	cp Sources/KalimbaTuner/Resources/* Sources/TunerCore/Resources/* dist/KalimbaTuner.app/Contents/Resources/
+	sed -e 's/__VERSION__/$(VERSION)/' -e 's/__BUILD__/$(BUILD)/' Support/Info.plist >dist/KalimbaTuner.app/Contents/Info.plist
+	codesign --force --sign - dist/KalimbaTuner.app
