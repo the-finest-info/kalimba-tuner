@@ -10,6 +10,9 @@ Built with agent-skills v0.11.0.
   reference pitch in equal temperament (<<US-2.1>>, <<FR-2.3>>, <<FR-3.2>>).
 * Pitch measurement within 1 cent from F3 to E6, also with the inharmonic overtones of a tine;
   silence and noise give no reading (<<US-2.2>>, <<FR-2.1>>, <<NFR-5>>).
+* The guided tuning: left to right, tuned after a second within ±5 cents (across plucks),
+  select, previous, skip, the adjustment hint and the results for the summary (<<US-1.1>>,
+  <<FR-1.1>>, <<FR-1.2>>, <<FR-1.3>>, <<FR-1.4>>, <<FR-2.2>>, <<FR-2.4>>).
 
 === Documentation
 
