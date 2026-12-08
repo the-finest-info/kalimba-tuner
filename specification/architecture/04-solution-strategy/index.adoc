@@ -57,7 +57,8 @@ Keep the reference pitch and the audio input between starts, and offer them for 
 
 | LF-1 | AVAudioEngine input tap for the microphone, AVAudioFile for files; both behind one sample
 source interface (`+<<ADR-1>>+`).
-| LF-2 | YIN on a sliding window, searched only around the current target (`+<<ADR-2>>+`).
+| LF-2 | YIN's difference function, energy-normalised, on a sliding window and searched only
+around the current target (`+<<ADR-2>>+`).
 | LF-3 | Equal temperament from A4; the key layout is a resource taken from the stakeholder's
 `kalimba-keys.json`.
 | LF-4 | A pure state machine fed with timestamped readings; time is a parameter, so the same
