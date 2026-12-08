@@ -108,7 +108,10 @@ private struct Fixture {
   let fixture = try Fixture(configuration: configuration)
   #expect(fixture.model.showSplash)
   await fixture.model.start()
-  try await Task.sleep(for: .milliseconds(200))
+  // Other tests may keep the main actor busy; wait for the timer, but not forever.
+  for _ in 0..<100 where fixture.model.showSplash {
+    try await Task.sleep(for: .milliseconds(50))
+  }
   #expect(!fixture.model.showSplash)
 }
 

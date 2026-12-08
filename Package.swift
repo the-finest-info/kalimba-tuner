@@ -10,7 +10,12 @@ let package = Package(
   targets: [
     .target(name: "TunerCore", resources: [.copy("Resources/kalimba-keys.json")]),
     .target(name: "TunerAudio", dependencies: ["TunerCore"]),
-    .executableTarget(name: "KalimbaTuner", dependencies: ["TunerCore", "TunerAudio"]),
+    .executableTarget(
+      name: "KalimbaTuner", dependencies: ["TunerCore", "TunerAudio"],
+      resources: [
+        .copy("Resources/kalimba-picture-bg.png"), .copy("Resources/splash-screen.png"),
+        .copy("Resources/tine-geometry.json"),
+      ]),
     .target(name: "TunerTestSupport"),
     .testTarget(name: "TunerCoreTests", dependencies: ["TunerCore", "TunerTestSupport"]),
     .testTarget(name: "TunerAudioTests", dependencies: ["TunerAudio", "TunerTestSupport"]),
