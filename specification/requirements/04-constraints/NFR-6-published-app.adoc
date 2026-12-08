@@ -1,0 +1,17 @@
+[[NFR-6]]
+=== NFR-6 Published with the release
+
+The app shall be built by the release pipeline and published with every release, next to the
+documentation; a build on the owner's Mac stays possible.
+
+.Acceptance criteria
+. Every release carries the app as a zip, `KalimbaTuner-<version>.zip`, that unpacks to
+  `KalimbaTuner.app` with the release version.
+. The app is ad hoc signed, without a Developer ID signature or notarisation; macOS asks once
+  to allow it (Open Anyway).
+. One command builds the same app on the owner's Mac.
+. The release is the only channel; there is no App Store build.
+
+Stakeholder need:: SPEC.md §1.17 +
+Constraint:: SPEC.md §2.6, SPEC.md §4.4 +
+Effort:: 2 h

@@ -23,4 +23,8 @@ kalimba-tuner is a desktop app on the owner's Mac. It has no server and no netwo
 | Blackbox tests
 | Start the built app in its headless mode with an audio file instead of the microphone and
   read its events (<<ADR-3>>).
+
+| GitHub release
+| The release pipeline builds the app and attaches it as a zip next to the documentation; the
+  owner downloads it from there (<<NFR-6>>).
 |===

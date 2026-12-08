@@ -1,0 +1,22 @@
+[[US-4.3]]
+=== US-4.3 Download the app from the release
+
+Effort:: 2 h +
+Traces to:: <<TS-4.1>>, <<NFR-6>>
+
+As the owner, I want every release to carry the app, so that I can download and install it without building it myself.
+
+.Acceptance criteria
+. `make dist` also writes `dist/KalimbaTuner-<version>.zip`; `make dist VERSION=<version>` sets the version of the app.
+. The release attaches `KalimbaTuner-<version>.zip` next to the documentation; it unpacks to `KalimbaTuner.app` with the release version, ad hoc signed.
+. The build number counts the commits also in the release pipeline.
+
+.Technical tasks
+. The zip in the `dist` target of the `Makefile`.
+. `release.yml`: full history in the job `build`, `make dist`, the artifact `dist`, its download and the zip as a release asset.
+
+.Test criteria
+* Unit test: none; packaging only.
+* Component test: none.
+* Integration test: none.
+* Blackbox test: none automated; `make dist VERSION=<version>` locally (version in the unpacked `Info.plist`, `codesign --verify`), then the release run and a download of its zip.
