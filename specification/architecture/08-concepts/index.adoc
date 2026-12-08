@@ -19,7 +19,7 @@ actor (or, headless, on one thread).
 `TunerCore` needs no devices: the session takes timestamped readings, the detector takes
 sample arrays, and test tones come from a generator in the test support target. The headless
 mode runs the same pipeline on an audio file with simulated time and prints one JSON event per
-line, so the blackbox tests drive the built app as a separate process (`+<<ADR-3>>+`).
+line, so the blackbox tests drive the built app as a separate process (<<ADR-3>>).
 
 === Resources
 

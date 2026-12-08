@@ -8,7 +8,7 @@ sounds, how far its pitch is from the key's target note.
 . The deviation is shown in cents, positive when the key is too high, negative when it is too
   low.
 . A key that sounds 10 cents above its target note is shown as +10 cents (within ±1 cent,
-  `+<<NFR-5>>+`).
+  <<NFR-5>>).
 . Without a sound, or with a sound that has no clear pitch, no deviation is shown.
 
 Stakeholder need:: SPEC.md §1.1, SPEC.md §1.12 +

@@ -1,8 +1,10 @@
 == Building Block View
 
-Three targets of one Swift package (`+<<NFR-2>>+`). Dependencies point downwards only:
+Three targets of one Swift package (<<NFR-2>>). Dependencies point downwards only:
 `KalimbaTuner` uses `TunerAudio` and `TunerCore`; `TunerAudio` uses `TunerCore`; `TunerCore`
 uses only Foundation, so its logic is testable without audio devices.
+A fourth target, `TunerTestSupport`, generates test tones and WAV files for the tests only; the app
+does not use it.
 
 [plantuml, building-blocks, svg]
 ----

@@ -4,7 +4,7 @@
 The app shall show a summary of all 21 keys when the rightmost key is done.
 
 .Acceptance criteria
-. The summary lists every key with its label (`+<<FR-3.2>>+`) and its last deviation in cents,
+. The summary lists every key with its label (<<FR-3.2>>) and its last deviation in cents,
   marked as tuned, not tuned or skipped.
 . "Tune again" starts a new round at the leftmost key.
 

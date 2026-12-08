@@ -1,7 +1,7 @@
 == Context and Scope
 
 kalimba-tuner is a desktop app on the owner's Mac. It has no server and no network
-(`+<<NFR-3>>+`).
+(<<NFR-3>>).
 
 [cols="1,3"]
 |===
@@ -12,15 +12,15 @@ kalimba-tuner is a desktop app on the owner's Mac. It has no server and no netwo
   waveform; clicks tines and buttons; asks for the reference tone.
 
 | Audio input (built-in or chosen microphone)
-| Sound of the kalimba as samples (`+<<FR-2.1>>+`, `+<<FR-2.5>>+`).
+| Sound of the kalimba as samples (<<FR-2.1>>, <<FR-2.5>>).
 
 | Audio output (speakers or headphones)
-| The reference tone (`+<<FR-3.3>>+`).
+| The reference tone (<<FR-3.3>>).
 
 | macOS
 | Microphone permission, list of audio devices, the settings store.
 
 | Blackbox tests
 | Start the built app in its headless mode with an audio file instead of the microphone and
-  read its events (`+<<ADR-3>>+`).
+  read its events (<<ADR-3>>).
 |===

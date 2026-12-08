@@ -15,7 +15,7 @@ same detector and session on the file, with time taken from the sample position,
 one JSON event per line (current key, reading, tuned, finished). It exits when the file ends.
 
 .Alternatives
-* XCUITest: needs an Xcode project (`+<<ADR-1>>+`).
+* XCUITest: needs an Xcode project (<<ADR-1>>).
 * Accessibility scripting of the window: slow, needs permissions and a logged-in desktop.
 * Testing the libraries only: no test of the built app.
 

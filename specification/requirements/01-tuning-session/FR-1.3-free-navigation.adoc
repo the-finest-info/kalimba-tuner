@@ -6,7 +6,7 @@ The app shall let the owner choose the key to tune, besides the guided order.
 .Acceptance criteria
 . Clicking a tine on the picture makes it the current key.
 . "Previous" makes the key to the left the current key; on the leftmost key it does nothing.
-. "Skip" leaves the current key untuned and moves on as `+<<FR-1.1>>+` describes.
+. "Skip" leaves the current key untuned and moves on as <<FR-1.1>> describes.
 . After a chosen key is done, the guided order continues with the key to its right.
 
 Stakeholder need:: SPEC.md §1.11 +

@@ -5,7 +5,7 @@ The app shall show the splash screen (SPEC.md §3.4) when it starts, and then th
 
 .Acceptance criteria
 . The splash screen shows for a short time (a setting) and then gives way to the kalimba
-  picture of `+<<FR-3.1>>+`.
+  picture of <<FR-3.1>>.
 
 Stakeholder need:: SPEC.md §1.16 +
 Effort:: 1 h

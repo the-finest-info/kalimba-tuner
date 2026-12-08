@@ -23,4 +23,4 @@ AVAudioFile) and Core Audio for sound and devices.
 .Consequences
 * Native microphone permission and device list; no third-party dependency.
 * Builds only on macOS: CI runs on the owner's self-hosted Mac runner.
-* No XCUITest; the blackbox level uses a headless mode (`+<<ADR-3>>+`).
+* No XCUITest; the blackbox level uses a headless mode (<<ADR-3>>).
