@@ -1,9 +1,9 @@
 # §3 Evidence
 
 1. [`kalimba-picture-bg.png`](kalimba-picture-bg.png): my kalimba, photographed straight on
-   (1940 × 1526 px, greyscale). The small black blotch at the lower left (around x 110, y 1230)
-   is to be retouched. It replaces the earlier, angled photo as the picture of the tuning
-   screen.
+   (1940 × 1526 px, greyscale, 8 bits per channel). The small black hole at the lower left
+   (around x 110, y 1230) is to be ignored. It replaces the earlier, angled photo as the picture
+   of the tuning screen.
 2. [`kalimba-keys.json`](kalimba-keys.json): the notes engraved on the 21 tines, left to right
    as I see them: C major from F3 (the centre tine, the lowest note) to E6, alternating outwards
    from the centre.
