@@ -1,0 +1,5 @@
+== Architecture Decisions
+
+include::ADR-1-native-swift.adoc[]
+include::ADR-2-yin-pitch-detection.adoc[]
+include::ADR-3-headless-test-hook.adoc[]

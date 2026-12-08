@@ -1,0 +1,20 @@
+= kalimba-tuner – Architecture Overview
+:toc: left
+:toclevels: 3
+:sectnums:
+
+How kalimba-tuner is built and why, in the structure of arc42. It references the requirements
+(`specification-web.adoc`) and the technical specification (`tech-specification-web.adoc`)
+instead of restating them.
+
+include::specification/architecture/03-context/index.adoc[]
+
+include::specification/architecture/04-solution-strategy/index.adoc[]
+
+include::specification/architecture/05-building-blocks/index.adoc[]
+
+include::specification/architecture/08-concepts/index.adoc[]
+
+include::specification/architecture/09-decisions/index.adoc[]
+
+include::specification/architecture/12-glossary/index.adoc[]

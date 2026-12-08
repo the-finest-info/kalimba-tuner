@@ -1,0 +1,28 @@
+== Cross-cutting Concepts
+
+=== Configuration
+
+All values that tune how a step is carried out live once, in `TunerConfiguration` in
+`TunerCore` (its `default`). Specification items name its keys, never their values. Settings
+the owner changes (reference pitch, audio input) live in the app's settings store and start
+from the configuration's defaults.
+
+=== Threading
+
+Audio arrives on audio threads. Sample sources hand samples to one serial analysis queue, which
+runs the pitch detector; results go to the main actor, where the app model feeds the tuning
+session and the views. The session itself is not thread-safe and is used only on the main
+actor (or, headless, on one thread).
+
+=== Testability
+
+`TunerCore` needs no devices: the session takes timestamped readings, the detector takes
+sample arrays, and test tones come from a generator in the test support target. The headless
+mode runs the same pipeline on an audio file with simulated time and prints one JSON event per
+line, so the blackbox tests drive the built app as a separate process (`+<<ADR-3>>+`).
+
+=== Resources
+
+The key layout, the tine geometry and the pictures are resources. At run time they are looked
+up in the app bundle first and in the package's resource bundle second, so the same code works
+in the built app and under `swift run` or `swift test`.

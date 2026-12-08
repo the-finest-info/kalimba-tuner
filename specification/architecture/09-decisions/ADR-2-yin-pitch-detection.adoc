@@ -1,0 +1,27 @@
+[[ADR-2]]
+=== ADR-2 YIN pitch detection, searched around the target
+
+Status:: Accepted (0.1.0) +
+Motivated by:: <<FR-2.1>>, <<NFR-5>>
+
+.Context
+A kalimba tine has a strong fundamental and inharmonic overtones; neighbouring tines ring
+along. The measurement has to be precise to about 1 cent between F3 (175 Hz) and E6
+(1319 Hz).
+
+.Decision
+YIN (difference function, cumulative mean normalised difference, absolute threshold) with
+parabolic interpolation of the difference function, searched only in a band of periods around
+the current key's target. Readings below a level or above the aperiodicity threshold are
+dropped.
+
+.Alternatives
+* FFT peak picking: needs long windows for 1-cent resolution and mistakes strong overtones for
+  the pitch.
+* Plain autocorrelation: octave errors and less precise interpolation.
+* A library (e.g. aubio): a C dependency for one algorithm of moderate size.
+
+.Consequences
+* Pure Swift in `TunerCore`, testable with generated tones.
+* The search band ties the detector to the session's current target; free pitch display
+  without a target is not possible.

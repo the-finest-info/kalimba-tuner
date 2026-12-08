@@ -1,0 +1,26 @@
+[[ADR-1]]
+=== ADR-1 A native Swift app with SwiftUI and AVFoundation
+
+Status:: Accepted (0.1.0) +
+Motivated by:: <<NFR-1>>, <<NFR-2>>, <<FR-2.1>>, <<FR-3.3>>
+
+.Context
+The app needs the microphone, sound output and a window with a picture on macOS
+(SPEC.md §2.1). The project toolbox first had no macOS-native language; the stakeholder
+proposed Java with Swing as the cheaper option inside it and then chose to extend the toolbox
+with the `swift-spm` profile (SPEC.md §2.2).
+
+.Decision
+Swift with the Swift Package Manager; SwiftUI for the views, AVFoundation (AVAudioEngine,
+AVAudioFile) and Core Audio for sound and devices.
+
+.Alternatives
+* Go with Fyne and miniaudio bindings: two large C-based dependencies, OpenGL in CI.
+* Java with Swing and `javax.sound.sampled`: no extra dependency, but a dated look, a bundled
+  Java runtime for the app and weaker device handling on macOS.
+* An Xcode project: XCUITest, but a generated project file that conflicts on merges.
+
+.Consequences
+* Native microphone permission and device list; no third-party dependency.
+* Builds only on macOS: CI runs on the owner's self-hosted Mac runner.
+* No XCUITest; the blackbox level uses a headless mode (`+<<ADR-3>>+`).

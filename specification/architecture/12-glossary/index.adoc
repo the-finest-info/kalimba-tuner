@@ -1,0 +1,15 @@
+== Glossary
+
+[horizontal]
+Tine:: The metal tongue of a kalimba; plucked, it sounds one note. The app numbers them 1 to 21
+from left to right.
+Key:: A tine with its note; the unit the app tunes.
+Target note:: The note a key should sound, from the layout and the reference pitch.
+Reference pitch:: The frequency of A4 the targets are computed from.
+Cent:: A hundredth of an equal-tempered semitone; 1200 cents make an octave.
+Deviation:: The distance of the measured pitch from the target, in cents.
+Tolerance:: The largest deviation that counts as in tune (5 cents).
+Hold time:: How long a key must sound within the tolerance before it counts as tuned.
+Reference tone:: The sine tone of the current key's target.
+Octave dots:: Dots above or below the number engraved on a tine, one per octave above or below
+C4 to B4.

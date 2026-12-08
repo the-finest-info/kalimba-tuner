@@ -47,7 +47,7 @@ The contract tasks are defined in `Taskfile.yml`; there is no `version` task (th
 
 Architecture: architecture overview (`architecture-web.adoc`).
 
-The project has opted in; the overview does not exist yet. It is set up with [architecture-adopt](.agents/skills/architecture-adopt/SKILL.md) after the first requirements of the tuner are reviewed, before their technical specifications are written. From then on, new requirements go through [update-architecture](.agents/skills/update-architecture/SKILL.md).
+New or changed requirements go through [update-architecture](.agents/skills/update-architecture/SKILL.md) before their technical specification; decisions are recorded with [create-architecture-decision](.agents/skills/create-architecture-decision/SKILL.md).
 
 ### Definition of Done
 

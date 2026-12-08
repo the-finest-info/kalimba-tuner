@@ -1,0 +1,25 @@
+[[ADR-3]]
+=== ADR-3 A headless mode as the blackbox test hook
+
+Status:: Accepted (0.1.0) +
+Motivated by:: <<FR-1.1>>, <<FR-1.2>>, <<FR-2.1>>
+
+.Context
+The blackbox level tests the critical user journey as a separate process. Tests cannot use a
+live microphone, and the `swift-spm` profile has no UI test tool; the stakeholder will provide
+recordings of the kalimba (SPEC.md §3.3).
+
+.Decision
+The app binary has a headless mode: `KalimbaTuner --headless --audio-file <file>` runs the
+same detector and session on the file, with time taken from the sample position, and prints
+one JSON event per line (current key, reading, tuned, finished). It exits when the file ends.
+
+.Alternatives
+* XCUITest: needs an Xcode project (`+<<ADR-1>>+`).
+* Accessibility scripting of the window: slow, needs permissions and a logged-in desktop.
+* Testing the libraries only: no test of the built app.
+
+.Consequences
+* The journey runs fast and deterministically on recordings or generated tones.
+* The views themselves are not covered by the blackbox tests; the app model below them is
+  tested as a component.
