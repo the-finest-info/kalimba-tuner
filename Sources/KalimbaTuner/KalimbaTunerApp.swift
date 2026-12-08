@@ -10,14 +10,22 @@ struct KalimbaTunerApp: App {
     WindowGroup("Kalimba Tuner") {
       Group {
         if let content {
-          TuningView(model: content.model, picture: content.picture, geometry: content.geometry)
-            .task { await content.model.start() }
+          RootView(
+            model: content.model, picture: content.picture, geometry: content.geometry,
+            splash: AppResources.splashScreen
+          )
+          .task { await content.model.start() }
         } else {
           Text("The app is incomplete: a resource is missing.")
             .padding()
         }
       }
       .frame(minWidth: 1000, minHeight: 620)
+    }
+    Settings {
+      if let content {
+        SettingsView(model: content.model)
+      }
     }
   }
 }

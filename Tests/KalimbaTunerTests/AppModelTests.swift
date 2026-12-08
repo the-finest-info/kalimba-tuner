@@ -92,6 +92,13 @@ private struct Fixture {
   fixture.model.selectKey(21)
   fixture.model.skip()
   #expect(fixture.model.isFinished)
+  #expect(fixture.model.summaryVisible)
+  fixture.model.closeSummary()
+  #expect(!fixture.model.summaryVisible)
+  fixture.model.showSummary()
+  #expect(fixture.model.summaryVisible)
+  fixture.model.tuneAgain()
+  #expect(!fixture.model.summaryVisible)
 }
 
 @MainActor @Test func theWaveformFollowsTheSound() async throws {

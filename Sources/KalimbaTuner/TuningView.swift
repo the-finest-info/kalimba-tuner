@@ -105,6 +105,12 @@ struct TuningPanel: View {
         .fixedSize(horizontal: false, vertical: true)
       WaveformView(samples: model.waveform)
         .frame(height: 90)
+      if model.isFinished {
+        HStack {
+          Button("Show summary", action: model.showSummary)
+          Button("Tune again", action: model.tuneAgain)
+        }
+      }
       HStack {
         Button("Previous", action: model.previous)
           .keyboardShortcut(.leftArrow, modifiers: [])
@@ -123,6 +129,7 @@ struct TuningPanel: View {
       return "The microphone is not allowed. Allow it in System Settings > Privacy & Security > "
         + "Microphone and start the app again."
     }
+    if model.isFinished { return "All keys are done." }
     if model.isTonePlaying { return "Playing the reference tone…" }
     if let hint = Texts.hint(model.hint) { return hint }
     if model.deviation == nil { return "Pluck the marked tine." }

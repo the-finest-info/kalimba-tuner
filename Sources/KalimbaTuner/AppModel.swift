@@ -11,6 +11,7 @@ final class AppModel: ObservableObject {
   @Published private(set) var hint = AdjustmentHint.none
   @Published private(set) var results: [KeyResult]
   @Published private(set) var isFinished = false
+  @Published private(set) var summaryVisible = false
   @Published private(set) var waveform: [Float] = []
   @Published private(set) var isTonePlaying = false
   @Published private(set) var showSplash = true
@@ -92,6 +93,15 @@ final class AppModel: ObservableObject {
 
   func tuneAgain() {
     apply(session.restart())
+  }
+
+  /// Hides the summary; the results stay until "Tune again".
+  func closeSummary() {
+    summaryVisible = false
+  }
+
+  func showSummary() {
+    summaryVisible = isFinished
   }
 
   /// Plays the reference tone of the current key; no reading counts until shortly after it.
@@ -177,6 +187,9 @@ final class AppModel: ObservableObject {
     inTune = session.inTune
     hint = session.hint
     results = session.results
+    if session.isFinished != isFinished {
+      summaryVisible = session.isFinished
+    }
     isFinished = session.isFinished
   }
 
