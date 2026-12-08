@@ -14,7 +14,9 @@ let package = Package(
     .target(name: "TunerTestSupport"),
     .testTarget(name: "TunerCoreTests", dependencies: ["TunerCore", "TunerTestSupport"]),
     .testTarget(name: "TunerAudioTests", dependencies: ["TunerAudio", "TunerTestSupport"]),
-    .testTarget(name: "KalimbaTunerTests", dependencies: ["KalimbaTuner"]),
+    .testTarget(
+      name: "KalimbaTunerTests",
+      dependencies: ["KalimbaTuner", "TunerCore", "TunerAudio", "TunerTestSupport"]),
     .testTarget(name: "BlackboxTests", dependencies: ["TunerTestSupport"]),
   ]
 )
