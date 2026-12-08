@@ -1,0 +1,5 @@
+== Tuning Session
+
+The state machine behind the guided tuning, in `TunerCore`.
+
+include::TS-1.1-tuning-session.adoc[]

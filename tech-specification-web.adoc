@@ -5,4 +5,10 @@
 
 The architecture of kalimba-tuner; every item traces to the requirements it implements.
 
-include::specification/tech-specification/01-greeting/index.adoc[]
+include::specification/tech-specification/01-tuning-session/index.adoc[]
+
+include::specification/tech-specification/02-pitch/index.adoc[]
+
+include::specification/tech-specification/03-app/index.adoc[]
+
+include::specification/tech-specification/04-delivery/index.adoc[]

@@ -1,0 +1,7 @@
+== Pitch Measurement
+
+Keys and targets, the pitch detector and the sound sources.
+
+include::TS-2.1-keys-and-targets.adoc[]
+include::TS-2.2-pitch-detector.adoc[]
+include::TS-2.3-sample-sources.adoc[]

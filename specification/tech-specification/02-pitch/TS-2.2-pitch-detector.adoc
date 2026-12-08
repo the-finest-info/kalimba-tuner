@@ -1,0 +1,28 @@
+[[TS-2.2]]
+=== TS-2.2 Pitch detector
+
+Implements <<FR-2.1>> and <<NFR-5>>. Realises LF-2 in `TunerCore` and follows <<ADR-2>>.
+
+`PitchDetector(sampleRate:, configuration:)` and `detect(_ samples: [Float], around target:
+Double) -> PitchReading?` on the last `windowSize` samples:
+
+. Level: when the RMS of the window is below `minimumLevel`, no reading.
+. Band: periods from `sampleRate / (target * 2^(searchSemitones / 12))` to
+  `sampleRate / (target * 2^(-searchSemitones / 12))`, rounded outwards; integration length
+  `n = windowSize - maximum period`.
+. For every period `t` in the band: `r(t) = sum x[j] * x[j + t]` and
+  `m(t) = sum (x[j]^2 + x[j + t]^2)` over `j < n`; `d(t) = m(t) - 2 r(t)`, normalised
+  `a(t) = d(t) / m(t)` (0 for a perfect period).
+. The minimum of `a` in the band; when it lies on the band's edge or `a > aperiodicityThreshold`,
+  no reading.
+. Parabolic interpolation of `d` at the minimum and its neighbours gives the fractional period
+  `p`; `frequency = sampleRate / p`, `clarity = 1 - a`.
+
+The loops run on unsafe buffer pointers, so that the debug build stays fast enough for the
+blackbox tests.
+
+Settings: `windowSize`, `minimumLevel`, `searchSemitones`, `aperiodicityThreshold`.
+
+Checked by `PitchDetectorTests` (unit, NFR-5): generated sine tones and kalimba-like tones
+(`TunerTestSupport`) at every target note of the layout and 10 cents above and below, measured
+within 1 cent; silence and white noise give no reading; a tone outside the band gives none.

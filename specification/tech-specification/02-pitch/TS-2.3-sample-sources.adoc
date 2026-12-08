@@ -1,0 +1,22 @@
+[[TS-2.3]]
+=== TS-2.3 Sample sources and audio inputs
+
+Implements <<FR-2.1>>, <<FR-2.5>> and <<FR-3.4>>. Realises LF-1 in `TunerAudio` and follows
+<<ADR-1>>.
+
+* `SampleSource` (protocol): `sampleRate`, `start(_ handler: @Sendable ([Float]) -> Void) throws`,
+  `stop()`. Samples are mono `Float`; multichannel input uses channel 0.
+* `MicrophoneSource(deviceUID: String?)`: an `AVAudioEngine` with a tap on the input node
+  (buffer size `windowSize / 4`); a device UID sets the input unit's current device
+  (`kAudioOutputUnitProperty_CurrentDevice`) before the engine starts.
+* `AudioFileReader.read(url:) -> (samples: [Float], sampleRate: Double)`: the whole file,
+  mixed to mono (`AVAudioFile`).
+* `AudioInputDevices.all() -> [AudioInputDevice]` (`uid`, `name`, `isBuiltIn`) via Core Audio:
+  devices with input streams. `preferred(savedUID:)`: the saved device if present, else the
+  built-in input, else `nil` (the system default).
+* `MicrophonePermission.request() async -> Bool` (`AVCaptureDevice`, audio).
+
+Checked by `AudioFileReaderTests` (integration): a generated WAV file (16 bit, stereo) is read
+back as mono samples with its sample rate; by `AudioInputDevicesTests`: `preferred` with a
+missing saved UID falls back to the built-in device of a given list. The microphone itself is
+not tested automatically (no device in CI); the app model is tested with a fake source (TS-3.1).

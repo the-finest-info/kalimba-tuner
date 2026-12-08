@@ -1,0 +1,23 @@
+[[TS-4.1]]
+=== TS-4.1 Package, configuration and app bundle
+
+Implements <<NFR-1>>, <<NFR-2>>, <<NFR-3>>, <<NFR-4>> and <<NFR-6>>. Follows <<ADR-1>> and the
+Configuration and Resources concepts.
+
+* `Package.swift` (tools 6.0, platform macOS 14): libraries `TunerCore` (resource
+  `kalimba-keys.json`) and `TunerAudio`, the executable `KalimbaTuner` (resources
+  `kalimba-picture-bg.png`, `splash-screen.png`, `tine-geometry.json`), the test support target
+  `TunerTestSupport` and the test targets `TunerCoreTests`, `TunerAudioTests`,
+  `KalimbaTunerTests` and `BlackboxTests`. No package dependencies.
+* `TunerConfiguration.default` in `TunerCore` holds every setting the items name.
+* `ResourceLocator`: a resource from the app bundle's `Contents/Resources`, else from the
+  target's resource bundle (`Bundle.module`).
+* `Makefile`: the contract tasks of the `swift-spm` profile; `blackbox` builds the app and runs
+  `BlackboxTests` with `BLACKBOX_COMMAND`; `dist` builds `-c release` for arm64 and assembles
+  `dist/KalimbaTuner.app`: the executable, `Info.plist` from `Support/Info.plist` (bundle
+  identifier, minimum system 14.0, version from `git describe`,
+  `NSMicrophoneUsageDescription`), the resources, ad hoc signed. Releases do not publish it.
+* No network code and no file writing besides the settings (UserDefaults); all texts English.
+
+Checked by `ResourceLocatorTests` (unit): every resource is found in a test run; by the quality
+gate (`make check`) and `make blackbox`; the bundle by `make dist` and starting it by hand.
