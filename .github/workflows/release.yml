@@ -25,7 +25,7 @@ jobs:
   build:
     needs: verify
     # Swift for macOS builds only on macOS (AGENTS.md, Runner)
-    runs-on: macos-26
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - name: Toolchain
