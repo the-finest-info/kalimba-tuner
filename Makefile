@@ -16,10 +16,11 @@ test:
 	mkdir -p build/test
 	swift test --skip BlackboxTests --xunit-output build/test/junit.xml
 
-# The built app as a separate process (ADR-3).
+# The built app as a separate process (ADR-3), in the release configuration the owner runs:
+# the debug build needs 30 s for the 21-key journey, the release build about 1 s.
 blackbox:
-	swift build
-	BLACKBOX_COMMAND="$$(swift build --show-bin-path)/KalimbaTuner" swift test --filter BlackboxTests
+	swift build -c release
+	BLACKBOX_COMMAND="$$(swift build -c release --show-bin-path)/KalimbaTuner" swift test --filter BlackboxTests
 
 validate-specs:
 	.agents/skills/spec-system/bin/validate-specs

@@ -22,9 +22,6 @@ Double) -> PitchReading?` on the last `windowSize` samples:
 . Parabolic interpolation of `d` at the minimum and its neighbours gives the fractional period
   `p`; `frequency = sampleRate / p`, `clarity = 1 - a`.
 
-The loops run on unsafe buffer pointers, so that the debug build stays fast enough for the
-blackbox tests.
-
 Settings: `windowSize`, `minimumLevel`, `searchSemitones`, `aperiodicityThreshold`,
 `lowPassFactor`.
 

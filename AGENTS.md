@@ -45,6 +45,7 @@ The contract tasks are targets of the `Makefile` (`make check`, `make blackbox`)
 
 - Runner: the workflows' macOS jobs run on the owner's Mac, `runs-on: [self-hosted, macOS]` (SPEC.md §2.3); hosted macOS runners are not available for this private repository. Pull request checks and releases wait until that runner is online.
 - Test hooks of the blackbox level (ADR-3): `KalimbaTuner --headless --audio-file <file>` runs the tuning pipeline on an audio file instead of the microphone and prints one JSON event per line; the blackbox tests start it from `BLACKBOX_COMMAND`.
+- Deviation from the profile: `make blackbox` tests the release build (`swift build -c release`), the configuration the owner runs; the debug build needs about 30 s for the 21-key journey, the release build about 1 s.
 
 ### Architecture
 

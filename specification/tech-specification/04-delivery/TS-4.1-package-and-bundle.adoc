@@ -12,8 +12,8 @@ Configuration and Resources concepts.
 * `TunerConfiguration.default` in `TunerCore` holds every setting the items name.
 * `ResourceLocator`: a resource from the app bundle's `Contents/Resources`, else from the
   target's resource bundle (`Bundle.module`).
-* `Makefile`: the contract tasks of the `swift-spm` profile; `blackbox` builds the app and runs
-  `BlackboxTests` with `BLACKBOX_COMMAND`; `dist` builds `-c release` for arm64 and assembles
+* `Makefile`: the contract tasks of the `swift-spm` profile; `blackbox` builds the app in the release
+  configuration and runs `BlackboxTests` with `BLACKBOX_COMMAND`; `dist` builds `-c release` for arm64 and assembles
   `dist/KalimbaTuner.app`: the executable, `Info.plist` from `Support/Info.plist` (bundle
   identifier, minimum system 14.0, version from `git describe`,
   `NSMicrophoneUsageDescription`), the resources, ad hoc signed. Releases do not publish it.
