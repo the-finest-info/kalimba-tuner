@@ -1,0 +1,21 @@
+[[US-2.2]]
+=== US-2.2 Measure the pitch precisely
+
+Effort:: 6 h +
+Traces to:: <<TS-2.2>>, <<FR-2.1>>, <<NFR-5>>
+
+As the owner, I want the deviation measured to about a cent, so that I can trust the ±5 cents.
+
+.Acceptance criteria
+. Steady tones at every target and ±10 cents are measured within 1 cent.
+. Silence, noise and tones outside the band give no reading.
+
+.Technical tasks
+. `PitchDetector`, `PitchReading` in `TunerCore`; `windowSize`, `minimumLevel`, `searchSemitones`, `aperiodicityThreshold`, `lowPassFactor` in `TunerConfiguration`.
+. `TunerTestSupport`: sine and kalimba-like tone generator, white noise.
+
+.Test criteria
+* Unit test: `PitchDetectorTests` over all 21 targets and ±10 cents with sine and kalimba-like tones (within 1 cent), silence, noise, out-of-band tone.
+* Component test: none.
+* Integration test: none.
+* Blackbox test: covered by US-3.1.

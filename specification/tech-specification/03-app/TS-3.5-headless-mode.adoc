@@ -1,0 +1,22 @@
+[[TS-3.5]]
+=== TS-3.5 Headless mode
+
+Implements <<FR-1.1>>, <<FR-1.2>> and <<FR-2.1>> for the blackbox tests. Realises LF-1 to LF-4
+without views and follows <<ADR-3>>.
+
+`KalimbaTuner --headless --audio-file <file> [--reference-pitch <hertz>]`:
+
+* Reads the file (TS-2.3), steps through it every `windowSize / 4` samples, runs the detector
+  around the session's current target (TS-2.2) and feeds the session (TS-1.1) with the time of
+  the step's last sample.
+* Prints one JSON object per line: `{"event":"current","key":1,"note":"D6"}`,
+  `{"event":"reading","key":1,"cents":-0.4}`, `{"event":"tuned","key":1,"cents":-0.4}`,
+  `{"event":"finished"}`; at the end of the file
+  `{"event":"end","results":[{"key":1,"status":"tuned","cents":-0.4},...]}`.
+* Exit code 0; 2 for wrong arguments, with a usage line on standard error; 1 when the file
+  cannot be read.
+
+Checked by `HeadlessArgumentsTests` (unit) and by the blackbox tests `TuningJourneyTests`
+(`BlackboxTests`): generated kalimba tones of all 21 keys in tune, each followed by silence,
+give the keys in order, all tuned, and `finished`; a key 20 cents sharp gives readings of +20
+cents (within 1 cent) and no `tuned`; missing arguments give exit code 2.

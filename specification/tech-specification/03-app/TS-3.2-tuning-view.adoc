@@ -1,0 +1,27 @@
+[[TS-3.2]]
+=== TS-3.2 Tuning view and kalimba picture
+
+Implements <<FR-3.1>>, <<FR-3.2>>, <<FR-2.4>>, <<FR-3.4>> and <<FR-1.3>>. Realises LF-6 in
+`KalimbaTuner` and follows the Resources concept.
+
+* `TuningView`: the kalimba picture (left, scaled to fit) and a panel (right) with the label of
+  the current key, the deviation meter, the hint, the waveform and the buttons "Play tone",
+  "Previous" and "Skip".
+* `KalimbaPictureView`: the resource `kalimba-picture-bg.png` with an overlay from the resource
+  `tine-geometry.json` (image size; per position the tine's centre `x`, `width`, `top` and `tip`
+  in image pixels). The current tine is outlined, tuned tines get a green and skipped tines a
+  grey mark at the tip. A click inside a tine's area selects it; a click on the current tine
+  plays the tone. With a hint, an arrow on the current tine points to the tip (lengthen) or to
+  the bridge (shorten).
+* `KeyLabelView`: letter, number with `abs(octaveDots)` dots above (positive) or below
+  (negative), and the note name.
+* `DeviationMeterView`: a bar from -50 to +50 cents with the tolerance band; the value in cents
+  ("+12.3 cents", "too high" or "too low", or "in tune").
+* Hint texts: "Too high: make the tine longer (slide it towards the tip)." and "Too low: make the
+  tine shorter (slide it towards the bridge)."
+* `WaveformView`: a path through the waveform samples, scaled to the view's height.
+
+Checked by `TineGeometryTests` (unit): 21 tines, ordered from left to right, inside the image,
+not overlapping; by `KeyLabelTests` (unit): the label texts of positions 21 and 12; by
+`HintTextTests` (unit). The views are checked by hand in the built app (no UI test tool,
+<<ADR-3>>).

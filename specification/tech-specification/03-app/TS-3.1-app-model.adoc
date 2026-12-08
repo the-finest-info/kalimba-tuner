@@ -1,0 +1,28 @@
+[[TS-3.1]]
+=== TS-3.1 App model
+
+Implements <<FR-1.1>>, <<FR-1.3>>, <<FR-2.1>>, <<FR-3.3>> and <<FR-3.4>>. Realises LF-6 in
+`KalimbaTuner` and follows the Threading concept.
+
+`AppModel` (`@MainActor`, `ObservableObject`) owns a `TuningSession`, a `SampleSource`, a
+`PitchDetector`, a `TonePlaying` and the `AppSettings`:
+
+* Published: `currentPosition`, `deviation`, `inTune`, `hint`, `results`, `isFinished`,
+  `waveform` (the last `waveformSamples` samples), `isTonePlaying`, `showSplash`,
+  `microphoneDenied`.
+* Pipeline: the source's handler appends samples to a buffer on a serial analysis queue; every
+  `windowSize / 4` new samples the detector runs around the current target (a snapshot taken on
+  the main actor) and posts the frequency (or `nil`) with the time of the last sample to the
+  main actor, together with the waveform.
+* Muting: while the tone plays and for `toneMuteSeconds` after it ends, results are dropped
+  (FR-3.3); the waveform still updates.
+* Commands: `selectKey`, `previous`, `skip`, `playTone`, `tuneAgain`, `setReferencePitch`,
+  `setInputDevice` (restarts the source with the new device).
+* Dependencies are protocols (`SampleSource`, `TonePlaying`, `SettingsStore`), so tests use fakes.
+
+Settings: `windowSize`, `waveformSamples`, `toneMuteSeconds`.
+
+Checked by `AppModelTests` (component, fake source, fake tone player, in-memory settings): a
+generated in-tune tone advances the current key; a sharp tone publishes the deviation and the
+hint `lengthen`; readings during the tone and its mute time are dropped; select, previous,
+skip and tune again change the published state.

@@ -1,0 +1,16 @@
+[[TS-3.3]]
+=== TS-3.3 Reference tone
+
+Implements <<FR-3.3>>. Realises LF-5 in `TunerCore` (generator) and `TunerAudio` (playback),
+following <<ADR-1>>.
+
+* `SineGenerator(frequency, sampleRate, amplitude, duration, fade)`: `render(count:, from
+  frame:) -> [Float]`, a sine with linear fades in and out, silent after the end.
+* `TonePlayer` (`TonePlaying`): an `AVAudioEngine` with an `AVAudioSourceNode` rendering the
+  generator; `play(frequency:, completion:)` stops a tone that is still playing; the completion
+  runs on the main actor when the generator has ended.
+
+Settings: `toneSeconds`, `toneAmplitude`, `toneFadeSeconds`.
+
+Checked by `SineGeneratorTests` (unit): frequency (zero crossings), peak amplitude, fades, the
+length and silence after the end. Playback needs an audio output and is checked by hand.

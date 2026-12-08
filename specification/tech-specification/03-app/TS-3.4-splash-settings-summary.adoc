@@ -1,0 +1,18 @@
+[[TS-3.4]]
+=== TS-3.4 Splash screen, settings and summary
+
+Implements <<FR-3.5>>, <<FR-2.3>>, <<FR-2.5>> and <<FR-1.4>>. Realises LF-6 and LF-7 in
+`KalimbaTuner`.
+
+* `SplashView`: the resource `splash-screen.png`; the app model hides it after `splashSeconds`.
+* `AppSettings` over a `SettingsStore` (UserDefaults in the app): `referencePitch` (default
+  `referencePitchDefault`, clamped to `referencePitchRange`) and `inputDeviceUID`.
+* `SettingsView` (the app's Settings window): a stepper and field for the reference pitch in
+  hertz, a picker of the audio inputs (TS-2.3).
+* `SummaryView` (a sheet when the session is finished): one row per key with its label, status
+  and last deviation; "Tune again" restarts the session.
+
+Settings: `splashSeconds`, `referencePitchDefault`, `referencePitchRange`.
+
+Checked by `AppSettingsTests` (unit, in-memory store): default, clamping, persistence of both
+values; the views are checked by hand.

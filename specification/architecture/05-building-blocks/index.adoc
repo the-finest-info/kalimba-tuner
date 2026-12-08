@@ -1,0 +1,48 @@
+== Building Block View
+
+Three targets of one Swift package (<<NFR-2>>). Dependencies point downwards only:
+`KalimbaTuner` uses `TunerAudio` and `TunerCore`; `TunerAudio` uses `TunerCore`; `TunerCore`
+uses only Foundation, so its logic is testable without audio devices.
+A fourth target, `TunerTestSupport`, generates test tones and WAV files for the tests only; the app
+does not use it.
+
+[plantuml, building-blocks, svg]
+----
+component KalimbaTuner
+component TunerAudio
+component TunerCore
+KalimbaTuner --> TunerAudio
+KalimbaTuner --> TunerCore
+TunerAudio --> TunerCore
+----
+
+[cols="1,3"]
+|===
+| Building block | Responsibility
+
+| `TunerCore` (library)
+| Key layout and notes, target frequencies and cents, pitch detection, the tuning session, the
+sine generator, the configuration.
+
+| `TunerAudio` (library)
+| Sample sources (microphone, audio file), audio input devices, the tone player.
+
+| `KalimbaTuner` (executable)
+| The macOS app: SwiftUI views, the app model, settings, resources (pictures, tine geometry);
+and the headless mode for the blackbox tests.
+|===
+
+=== Allocation
+
+[cols="1,1,1,1"]
+|===
+| Function | TunerCore | TunerAudio | KalimbaTuner
+
+| LF-1 Capture sound | | x |
+| LF-2 Measure pitch | x | |
+| LF-3 Know the keys | x | |
+| LF-4 Run the tuning session | x | |
+| LF-5 Play the reference tone | x (sine) | x (playback) |
+| LF-6 Present and interact | | | x
+| LF-7 Keep the settings | | | x
+|===

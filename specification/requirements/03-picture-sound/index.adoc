@@ -1,0 +1,10 @@
+== Picture, Sound and Display
+
+What the owner sees and hears: the kalimba as the user interface, the labels of the keys, the
+reference tone, the waveform and the splash screen.
+
+include::FR-3.1-kalimba-picture.adoc[]
+include::FR-3.2-key-labels.adoc[]
+include::FR-3.3-reference-tone.adoc[]
+include::FR-3.4-waveform.adoc[]
+include::FR-3.5-splash-screen.adoc[]

@@ -1,0 +1,22 @@
+[[TS-2.1]]
+=== TS-2.1 Keys, notes and targets
+
+Implements <<FR-2.1>>, <<FR-2.3>> and <<FR-3.2>>. Realises LF-3 in `TunerCore`.
+
+* `NoteLetter` (C to B, pitch classes 0, 2, 4, 5, 7, 9, 11) and `Note(letter, octave)`: `name`
+  ("E6"), `midiNumber = 12 * (octave + 1) + pitchClass`, `frequency(referencePitch:) =
+  referencePitch * 2^((midiNumber - 69) / 12)`.
+* `Key`: `position`, `note`, `number` (1 to 7), `octaveDots` (positive above, negative below).
+* `KalimbaLayout`: decodes the stakeholder's format (SPEC.md §3.2: `keyCount`, `keys` with
+  `position`, `note`, `letter`, `number`, `octaveDots`). It rejects a layout whose key count,
+  positions (1 to `keyCount`, in order) or notes (the letter of `note` equals `letter`) do not
+  match. `KalimbaLayout.bundled` loads the resource `kalimba-keys.json` of `TunerCore`, a copy
+  of the stakeholder's file.
+* `Cents.deviation(frequency:target:) = 1200 * log2(frequency / target)`.
+
+Settings: `referencePitchDefault`, `referencePitchRange` (used by TS-3.4).
+
+Checked by `NoteTests`, `KalimbaLayoutTests` and `CentsTests` (unit): MIDI numbers and
+frequencies (F3 174.61 Hz, E6 1318.51 Hz at 440 Hz, the shift at 432 Hz), labels of positions 21
+and 12, the rejection of broken layouts, and that the bundled resource equals
+`specification/stakeholder/kalimba-keys.json`.

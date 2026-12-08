@@ -1,7 +1,38 @@
 == Release v0.1.0 (unreleased)
 
-Built with agent-skills v0.9.0.
+Built with agent-skills v0.11.0.
 
 === Features
 
-* Greets the world, or the name it is given (<<US-1.1>>, <<FR-1.1>>).
+* The tuner is a Swift package with the contract tasks of the `swift-spm` toolbox; CI runs on
+  the owner's Mac (<<US-4.1>>, <<NFR-2>>).
+* The 21 keys of the owner's kalimba with their engraved labels, and their targets from the
+  reference pitch in equal temperament (<<US-2.1>>, <<FR-2.3>>, <<FR-3.2>>).
+* Pitch measurement within 1 cent from F3 to E6, also with the inharmonic overtones of a tine;
+  silence and noise give no reading (<<US-2.2>>, <<FR-2.1>>, <<NFR-5>>).
+* The guided tuning: left to right, tuned after a second within ±5 cents (across plucks),
+  select, previous, skip, the adjustment hint and the results for the summary (<<US-1.1>>,
+  <<FR-1.1>>, <<FR-1.2>>, <<FR-1.3>>, <<FR-1.4>>, <<FR-2.2>>, <<FR-2.4>>).
+* Sound from the chosen audio input or an audio file; the audio inputs of the Mac with the
+  built-in microphone as the fallback (<<US-2.3>>, <<FR-2.1>>, <<FR-2.5>>, <<FR-3.4>>).
+* A headless mode tunes an audio file and prints its events, the hook of the blackbox tests
+  (<<US-3.1>>, <<FR-1.1>>, <<FR-1.2>>, <<FR-2.1>>).
+* The reference tone: a sine of the current target with short fades (<<US-3.2>>, <<FR-3.3>>).
+* The app model connects the microphone, the detector and the session off the main thread;
+  no reading counts while the reference tone plays; settings are kept (<<US-3.3>>, <<FR-1.1>>,
+  <<FR-1.3>>, <<FR-2.1>>, <<FR-3.3>>, <<FR-3.4>>).
+* Tuning on the picture of the owner's kalimba: the current tine marked, tuned and skipped
+  tines, clicks to select and to play the tone, the hint arrow; the panel with the engraved
+  label, the deviation meter, the hint and the waveform (<<US-3.4>>, <<FR-3.1>>, <<FR-3.2>>,
+  <<FR-2.4>>, <<FR-3.4>>, <<FR-1.3>>).
+* The splash screen at start, the settings window (reference pitch, audio input) and the
+  summary of all keys with "Tune again" (<<US-3.5>>, <<FR-3.5>>, <<FR-2.3>>, <<FR-2.5>>,
+  <<FR-1.4>>).
+* `make dist` builds `dist/KalimbaTuner.app` on the owner's Mac (arm64, macOS 14, ad hoc
+  signed, with the microphone usage description); releases publish no app (<<US-4.2>>,
+  <<NFR-6>>, <<NFR-3>>, <<NFR-1>>).
+
+=== Documentation
+
+* Stakeholder input (`SPEC.md` §1-§4), requirements, architecture overview (`architecture-web.adoc`),
+  technical specification and backlog of the kalimba tuner.

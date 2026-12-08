@@ -1,0 +1,10 @@
+[[NFR-4]]
+=== NFR-4 English texts
+
+The app shall show all its texts in English.
+
+.Acceptance criteria
+. Every label, button, hint and message is English.
+
+Constraint:: SPEC.md §2.5 +
+Effort:: 0.5 h

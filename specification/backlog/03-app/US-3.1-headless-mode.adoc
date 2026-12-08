@@ -1,0 +1,23 @@
+[[US-3.1]]
+=== US-3.1 Tune from a recording without the window
+
+Effort:: 4 h +
+Traces to:: <<TS-3.5>>, <<FR-1.1>>, <<FR-1.2>>, <<FR-2.1>>
+
+As the developer, I want the built app to tune a recording headless and report its events, so that the tuning journey is tested as a separate process.
+
+.Acceptance criteria
+. `--headless --audio-file` prints the events of TS-3.5 and exits 0; wrong arguments exit 2, an unreadable file 1.
+. All 21 keys in tune give the keys in order, all tuned, and `finished`.
+. A key 20 cents sharp gives readings of +20 cents (within 1 cent) and is not tuned.
+
+.Technical tasks
+. `Headless` and `HeadlessArguments` in `KalimbaTuner`; `main.swift` dispatches to it.
+. `TunerTestSupport`: a WAV writer for generated tones.
+. `BlackboxTests/TuningJourneyTests`.
+
+.Test criteria
+* Unit test: `HeadlessArgumentsTests` (parsing, errors).
+* Component test: none; the pipeline is the blackbox journey.
+* Integration test: none.
+* Blackbox test: `TuningJourneyTests` (`make blackbox`): the 21-key journey, the sharp key, the argument error.

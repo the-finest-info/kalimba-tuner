@@ -1,0 +1,15 @@
+[[FR-2.3]]
+=== FR-2.3 Reference pitch
+
+The app shall compute the target note of every key in equal temperament from the reference
+pitch A4, which is 440 Hz unless the owner changes it in the settings.
+
+.Acceptance criteria
+. With A4 = 440 Hz, the target of the centre tine (F3) is 174.61 Hz and of the rightmost tine
+  (E6) 1318.51 Hz.
+. The owner can set A4 to another frequency (for example 432 or 442 Hz) within a range the
+  settings offer; all targets follow.
+. The app keeps the chosen reference pitch when it is closed and opened again.
+
+Stakeholder need:: SPEC.md §1.10 +
+Effort:: 2 h

@@ -1,0 +1,10 @@
+[[NFR-1]]
+=== NFR-1 macOS on Apple Silicon
+
+The app shall run on macOS 14 or later on Macs with Apple Silicon.
+
+.Acceptance criteria
+. The app starts and tunes on macOS 14 or later, arm64.
+
+Constraint:: SPEC.md §2.1 +
+Effort:: 1 h

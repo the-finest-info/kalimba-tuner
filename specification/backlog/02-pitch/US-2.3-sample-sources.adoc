@@ -1,0 +1,21 @@
+[[US-2.3]]
+=== US-2.3 Hear the microphone or a file
+
+Effort:: 4 h +
+Traces to:: <<TS-2.3>>, <<FR-2.1>>, <<FR-2.5>>, <<FR-3.4>>
+
+As the owner, I want the app to listen through my chosen microphone, so that it hears my kalimba.
+
+.Acceptance criteria
+. The microphone source delivers mono samples of the chosen device (or the built-in one).
+. Audio files are read as mono samples with their sample rate.
+. The audio inputs of the Mac are listed; the preferred device falls back to the built-in one.
+
+.Technical tasks
+. `SampleSource`, `MicrophoneSource`, `AudioFileReader`, `AudioInputDevices`, `MicrophonePermission` in `TunerAudio`.
+
+.Test criteria
+* Unit test: `AudioInputDevicesTests` for `preferred` with a given list.
+* Component test: none; the microphone needs a device.
+* Integration test: `AudioFileReaderTests` writes a 16-bit stereo WAV and reads it back as mono.
+* Blackbox test: the file path is covered by US-3.1.

@@ -1,0 +1,72 @@
+{
+  "documents": [
+    {
+      "master": "specification-web.adoc",
+      "folder": "specification/requirements",
+      "kinds": [
+        "FR",
+        "NFR"
+      ]
+    },
+    {
+      "master": "architecture-web.adoc",
+      "folder": "specification/architecture",
+      "kinds": [
+        "ADR",
+        "LF"
+      ]
+    },
+    {
+      "master": "tech-specification-web.adoc",
+      "folder": "specification/tech-specification",
+      "kinds": [
+        "TS"
+      ]
+    },
+    {
+      "master": "backlog-web.adoc",
+      "folder": "specification/backlog",
+      "kinds": [
+        "US"
+      ]
+    },
+    {
+      "master": "release-notes.adoc",
+      "folder": "specification/release-notes",
+      "kinds": []
+    }
+  ],
+  "traceability": [
+    {
+      "kind": "TS",
+      "requires": [
+        "FR",
+        "NFR"
+      ],
+      "name": "requirement"
+    },
+    {
+      "kind": "US",
+      "requires": [
+        "FR",
+        "NFR"
+      ],
+      "name": "requirement"
+    },
+    {
+      "kind": "US",
+      "requires": [
+        "TS"
+      ],
+      "name": "technical specification"
+    },
+    {
+      "kind": "ADR",
+      "requires": [
+        "FR",
+        "NFR"
+      ],
+      "name": "requirement"
+    }
+  ]
+}

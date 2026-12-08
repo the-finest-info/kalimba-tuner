@@ -39,15 +39,19 @@ kalimba-tuner tunes a 21-key kalimba on a Mac. This file holds the project's fac
 
 | Path | Toolchain profile |
 |---|---|
-| `.` (Go, command line) | [go-task](.agents/skills/toolchain/go-task/PROFILE.md) |
+| `.` (Swift, macOS app) | [swift-spm](.agents/skills/toolchain/swift-spm/PROFILE.md) |
 
-The contract tasks are defined in `Taskfile.yml`; there is no `version` task (the version is the release tag) and no `dist` task (no release artifacts besides the documentation).
+The contract tasks are targets of the `Makefile` (`make check`, `make blackbox`); there is no `version` task (the version is the release tag). `make dist` builds `dist/KalimbaTuner.app` on the owner's Mac; releases do not publish it (NFR-6).
+
+- Runner: the workflows' macOS jobs run on GitHub-hosted runners, `runs-on: macos-26` (SPEC.md §2.3), with the image's Xcode and SwiftLint from Homebrew.
+- Test hooks of the blackbox level (ADR-3): `KalimbaTuner --headless --audio-file <file>` runs the tuning pipeline on an audio file instead of the microphone and prints one JSON event per line; the blackbox tests start it from `BLACKBOX_COMMAND`.
+- Deviation from the profile: `make blackbox` tests the release build (`swift build -c release`), the configuration the owner runs; the debug build needs about 30 s for the 21-key journey, the release build about 1 s.
 
 ### Architecture
 
 Architecture: architecture overview (`architecture-web.adoc`).
 
-The project has opted in; the overview does not exist yet. It is set up with [architecture-adopt](.agents/skills/architecture-adopt/SKILL.md) after the first requirements of the tuner are reviewed, before their technical specifications are written. From then on, new requirements go through [update-architecture](.agents/skills/update-architecture/SKILL.md).
+New or changed requirements go through [update-architecture](.agents/skills/update-architecture/SKILL.md) before their technical specification; decisions are recorded with [create-architecture-decision](.agents/skills/create-architecture-decision/SKILL.md).
 
 ### Definition of Done
 
