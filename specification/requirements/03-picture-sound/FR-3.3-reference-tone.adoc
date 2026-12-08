@@ -1,0 +1,14 @@
+[[FR-3.3]]
+=== FR-3.3 Reference tone
+
+The app shall play the target note of the current key as a sine tone when the owner asks for
+it, and not measure while the tone plays.
+
+.Acceptance criteria
+. A button and a click on the current tine play the tone for a few seconds (a setting).
+. The tone has the frequency of the current key's target (`+<<FR-2.3>>+`).
+. While the tone plays, and shortly after, no deviation is measured and the hold time of
+  `+<<FR-1.2>>+` does not change.
+
+Stakeholder need:: SPEC.md §1.7 +
+Effort:: 3 h

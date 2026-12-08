@@ -1,0 +1,12 @@
+[[FR-2.4]]
+=== FR-2.4 Adjustment hint
+
+The app shall show which way to adjust the current tine when it is out of tune.
+
+.Acceptance criteria
+. Too high: the hint says to make the tine longer, since a longer tine sounds lower.
+. Too low: the hint says to make the tine shorter.
+. In tune or without a reading: no hint.
+
+Stakeholder need:: SPEC.md §1.12 +
+Effort:: 1 h

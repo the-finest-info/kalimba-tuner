@@ -1,0 +1,12 @@
+[[NFR-3]]
+=== NFR-3 Offline and private
+
+The app shall work without a network and keep nothing it hears.
+
+.Acceptance criteria
+. The app makes no network connection.
+. Recorded sound is analysed while it arrives and is never written to disk.
+. Only the settings (reference pitch, audio input) are kept between starts.
+
+Constraint:: SPEC.md §2.4, SPEC.md §4.5 +
+Effort:: 1 h

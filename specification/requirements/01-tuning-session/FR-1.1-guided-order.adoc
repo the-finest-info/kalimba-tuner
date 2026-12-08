@@ -1,0 +1,13 @@
+[[FR-1.1]]
+=== FR-1.1 Guided order
+
+The app shall guide the owner through the 21 keys from left to right, one key at a time, and
+show which key is to be tuned next.
+
+.Acceptance criteria
+. After the start, the current key is the leftmost tine (D6).
+. When a key is done (tuned or skipped), the key to its right becomes the current key.
+. The current key is marked on the picture of the kalimba and named next to it.
+
+Stakeholder need:: SPEC.md §1.2, SPEC.md §1.4 +
+Effort:: 3 h

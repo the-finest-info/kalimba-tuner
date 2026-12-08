@@ -1,0 +1,11 @@
+[[FR-3.5]]
+=== FR-3.5 Splash screen
+
+The app shall show the splash screen (SPEC.md §3.4) when it starts, and then the tuning view.
+
+.Acceptance criteria
+. The splash screen shows for a short time (a setting) and then gives way to the kalimba
+  picture of `+<<FR-3.1>>+`.
+
+Stakeholder need:: SPEC.md §1.16 +
+Effort:: 1 h

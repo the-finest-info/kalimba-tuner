@@ -1,0 +1,11 @@
+[[NFR-2]]
+=== NFR-2 Built with the project toolbox
+
+The app shall be built with Swift and the Swift Package Manager, as the toolbox's `swift-spm`
+profile describes.
+
+.Acceptance criteria
+. The quality gate and the blackbox tests run with the contract tasks of the profile.
+
+Constraint:: SPEC.md §2.2 +
+Effort:: 2 h

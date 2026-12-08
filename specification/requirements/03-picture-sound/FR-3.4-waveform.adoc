@@ -1,0 +1,10 @@
+[[FR-3.4]]
+=== FR-3.4 Waveform
+
+The app shall show the waveform of the sound the microphone records, while it records.
+
+.Acceptance criteria
+. The waveform follows the sound with no noticeable delay and shows a flat line in silence.
+
+Stakeholder need:: SPEC.md §1.7 +
+Effort:: 2 h

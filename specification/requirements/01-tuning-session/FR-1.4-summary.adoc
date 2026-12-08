@@ -1,0 +1,12 @@
+[[FR-1.4]]
+=== FR-1.4 Summary
+
+The app shall show a summary of all 21 keys when the rightmost key is done.
+
+.Acceptance criteria
+. The summary lists every key with its label (`+<<FR-3.2>>+`) and its last deviation in cents,
+  marked as tuned, not tuned or skipped.
+. "Tune again" starts a new round at the leftmost key.
+
+Stakeholder need:: SPEC.md §1.13 +
+Effort:: 2 h

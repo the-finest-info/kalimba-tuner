@@ -6,4 +6,10 @@
 Functional and non-functional requirements of kalimba-tuner, derived from `SPEC.md` (the
 stakeholder input).
 
-include::specification/requirements/01-greeting/index.adoc[]
+include::specification/requirements/01-tuning-session/index.adoc[]
+
+include::specification/requirements/02-pitch/index.adoc[]
+
+include::specification/requirements/03-picture-sound/index.adoc[]
+
+include::specification/requirements/04-constraints/index.adoc[]

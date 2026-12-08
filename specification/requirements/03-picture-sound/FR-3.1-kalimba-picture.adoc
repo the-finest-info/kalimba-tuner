@@ -1,0 +1,13 @@
+[[FR-3.1]]
+=== FR-3.1 The kalimba picture as user interface
+
+The app shall show the picture of the owner's kalimba (SPEC.md §3.1) as its main view, with
+every tine as a part the owner can see and click.
+
+.Acceptance criteria
+. The current key is marked on its tine.
+. Tuned and skipped keys are marked differently on their tines.
+. The hint of `+<<FR-2.4>>+` points along the current tine.
+
+Stakeholder need:: SPEC.md §1.2, SPEC.md §1.8, SPEC.md §1.9 +
+Effort:: 6 h

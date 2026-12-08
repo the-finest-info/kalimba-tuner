@@ -1,0 +1,12 @@
+[[FR-2.2]]
+=== FR-2.2 Tolerance of ±5 cents
+
+The app shall count a key as in tune when its deviation is at most 5 cents in either
+direction.
+
+.Acceptance criteria
+. A deviation of +5 or -5 cents is in tune; +5.1 or -5.1 cents is not.
+. The display shows whether the current deviation is in tune.
+
+Stakeholder need:: SPEC.md §1.6 +
+Effort:: 1 h

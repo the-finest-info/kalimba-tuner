@@ -1,0 +1,15 @@
+[[FR-2.5]]
+=== FR-2.5 Choice of microphone
+
+The app shall listen through the Mac's built-in microphone and let the owner choose another
+audio input in the settings.
+
+.Acceptance criteria
+. On the first start, the app listens through the built-in microphone (the system's default
+  input when there is none).
+. The settings list the audio inputs of the Mac; the chosen one is used at once and kept when
+  the app is opened again.
+. When the chosen input is no longer there, the app falls back to the first criterion.
+
+Stakeholder need:: SPEC.md §1.1, SPEC.md §1.15 +
+Effort:: 3 h

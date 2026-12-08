@@ -1,0 +1,15 @@
+[[FR-1.2]]
+=== FR-1.2 Automatic advance
+
+The app shall mark the current key as tuned and move on to the next key by itself when the
+key has sounded within the tolerance of `+<<FR-2.2>>+` for the hold time.
+
+.Acceptance criteria
+. The hold time is a setting of the app (about one second); it counts the time the key sounds
+  within the tolerance, across several plucks.
+. A reading outside the tolerance starts the hold time again; silence between plucks neither
+  counts nor starts it again.
+. A single short reading within the tolerance does not move on.
+
+Stakeholder need:: SPEC.md §1.5 +
+Effort:: 3 h

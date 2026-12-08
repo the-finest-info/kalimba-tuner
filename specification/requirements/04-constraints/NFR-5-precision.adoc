@@ -1,0 +1,12 @@
+[[NFR-5]]
+=== NFR-5 Precision of the measurement
+
+The app shall measure the pitch of a steady tone precisely enough to judge the tolerance of
+`+<<FR-2.2>>+`: at most 1 cent off, over the range of the kalimba (F3 to E6).
+
+.Acceptance criteria
+. For steady test tones at every target note, and 10 cents above and below it, the measured
+  deviation is at most 1 cent off.
+
+Stakeholder need:: SPEC.md §1.6 (a proposal of the discussion; to be confirmed) +
+Effort:: 2 h

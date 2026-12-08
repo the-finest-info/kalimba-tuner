@@ -1,0 +1,12 @@
+[[FR-3.2]]
+=== FR-3.2 Key labels
+
+The app shall label every key as it is engraved on its tine (SPEC.md §3.2): letter, number
+with the octave dots above or below, and the scientific name.
+
+.Acceptance criteria
+. The rightmost tine is labelled "E", "3" with two dots above, and "E6".
+. The tine right of the centre is labelled "A", "6" with one dot below, and "A3".
+
+Stakeholder need:: SPEC.md §1.14 +
+Effort:: 2 h

@@ -1,0 +1,15 @@
+[[FR-2.1]]
+=== FR-2.1 Deviation of the current key
+
+The app shall listen to the kalimba through the microphone and show, while the current key
+sounds, how far its pitch is from the key's target note.
+
+.Acceptance criteria
+. The deviation is shown in cents, positive when the key is too high, negative when it is too
+  low.
+. A key that sounds 10 cents above its target note is shown as +10 cents (within ±1 cent,
+  `+<<NFR-5>>+`).
+. Without a sound, or with a sound that has no clear pitch, no deviation is shown.
+
+Stakeholder need:: SPEC.md §1.1, SPEC.md §1.12 +
+Effort:: 6 h
