@@ -1,0 +1,8 @@
+== Release v0.1.1 (unreleased)
+
+Built with agent-skills v0.11.0.
+
+=== Fixes
+
+* The release publishes the rendered documents again: v0.1.0 failed to publish because the
+  release found none of them (<<NFR-6>>).
