@@ -4,6 +4,6 @@
    of my own.
 2. Other instruments.
 3. Windows, Linux, iOS and Intel Macs.
-4. Giving the app to others: downloads, signing, notarisation.
+4. The Mac App Store.
 5. Storing recordings or a history of tunings.
 6. A reference tone that plays all the time.
