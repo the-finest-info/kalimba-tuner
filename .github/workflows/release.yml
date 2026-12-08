@@ -24,10 +24,12 @@ jobs:
 
   build:
     needs: verify
-    # Swift for macOS builds only on macOS; the owner's Mac runs it (AGENTS.md, Runner)
-    runs-on: [self-hosted, macOS]
+    # Swift for macOS builds only on macOS (AGENTS.md, Runner)
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
+      - name: Toolchain
+        run: swift --version
       - name: SwiftLint
         run: command -v swiftlint >/dev/null || brew install swiftlint
       - run: make check
