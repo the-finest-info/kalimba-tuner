@@ -1,11 +1,11 @@
-== Release v0.1.0 (unreleased)
+== Release v0.1.0 (2026-12-08)
 
 Built with agent-skills v0.11.0.
 
 === Features
 
 * The tuner is a Swift package with the contract tasks of the `swift-spm` toolbox; CI runs on
-  the owner's Mac (<<US-4.1>>, <<NFR-2>>).
+  GitHub-hosted macOS runners (<<US-4.1>>, <<NFR-2>>).
 * The 21 keys of the owner's kalimba with their engraved labels, and their targets from the
   reference pitch in equal temperament (<<US-2.1>>, <<FR-2.3>>, <<FR-3.2>>).
 * Pitch measurement within 1 cent from F3 to E6, also with the inharmonic overtones of a tine;
