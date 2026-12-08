@@ -41,7 +41,7 @@ kalimba-tuner tunes a 21-key kalimba on a Mac. This file holds the project's fac
 |---|---|
 | `.` (Swift, macOS app) | [swift-spm](.agents/skills/toolchain/swift-spm/PROFILE.md) |
 
-The contract tasks are targets of the `Makefile` (`make check`, `make blackbox`); there is no `version` task (the version is the release tag). `make dist` builds `dist/KalimbaTuner.app` on the owner's Mac; releases do not publish it (NFR-6).
+The contract tasks are targets of the `Makefile` (`make check`, `make blackbox`); there is no `version` task (the version is the release tag). `make dist` builds `dist/KalimbaTuner.app` and `dist/KalimbaTuner-<version>.zip`; the release builds it with `make dist VERSION=<tag version>` and attaches the zip, ad hoc signed, without notarisation (NFR-6).
 
 - Runner: the workflows' macOS jobs run on GitHub-hosted runners, `runs-on: macos-latest` (SPEC.md §2.3), with the image's Xcode and SwiftLint from Homebrew.
 - Test hooks of the blackbox level (ADR-3): `KalimbaTuner --headless --audio-file <file>` runs the tuning pipeline on an audio file instead of the microphone and prints one JSON event per line; the blackbox tests start it from `BLACKBOX_COMMAND`.

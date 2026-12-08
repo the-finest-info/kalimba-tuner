@@ -2,6 +2,13 @@
 
 kalimba-tuner is a macOS app that guides the tuning of a 21-key kalimba, key by key, on a picture of the instrument.
 
+## Download
+
+Every [release](https://github.com/the-finest-info/kalimba-tuner/releases) carries the app as
+`KalimbaTuner-<version>.zip` (Apple Silicon, macOS 14 or later). Unpack it and move
+`KalimbaTuner.app` to Applications. The app has no Developer ID signature: on the first start
+macOS refuses it; allow it once under System Settings > Privacy & Security > Open Anyway.
+
 ## Build and Start
 
 On a Mac with Apple Silicon, macOS 14 or later and Xcode (Swift 6):
