@@ -1,0 +1,35 @@
+{
+  "source": "specification/stakeholder/kalimba-picture-bg.png",
+  "description": "Tones engraved on the 21 tines of the stakeholder's kalimba, left to right as seen by the player (tine tips towards the player).",
+  "notation": {
+    "note": "Scientific pitch notation; C4 is middle C.",
+    "number": "Numbered notation engraved on the tine: 1 = C, 2 = D, 3 = E, 4 = F, 5 = G, 6 = A, 7 = B.",
+    "octaveDots": "Dots engraved with the number: positive = dots above (octaves above C4-B4), negative = dots below (octaves below), 0 = no dot.",
+    "legibility": "clear = letter, number and dots read on the picture."
+  },
+  "keyCount": 21,
+  "scale": "C major",
+  "keys": [
+    { "position": 1,  "note": "D6", "letter": "D", "number": 2, "octaveDots": 2,  "legibility": "clear" },
+    { "position": 2,  "note": "B5", "letter": "B", "number": 7, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 3,  "note": "G5", "letter": "G", "number": 5, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 4,  "note": "E5", "letter": "E", "number": 3, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 5,  "note": "C5", "letter": "C", "number": 1, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 6,  "note": "A4", "letter": "A", "number": 6, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 7,  "note": "F4", "letter": "F", "number": 4, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 8,  "note": "D4", "letter": "D", "number": 2, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 9,  "note": "B3", "letter": "B", "number": 7, "octaveDots": -1, "legibility": "clear" },
+    { "position": 10, "note": "G3", "letter": "G", "number": 5, "octaveDots": -1, "legibility": "clear" },
+    { "position": 11, "note": "F3", "letter": "F", "number": 4, "octaveDots": -1, "legibility": "clear" },
+    { "position": 12, "note": "A3", "letter": "A", "number": 6, "octaveDots": -1, "legibility": "clear" },
+    { "position": 13, "note": "C4", "letter": "C", "number": 1, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 14, "note": "E4", "letter": "E", "number": 3, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 15, "note": "G4", "letter": "G", "number": 5, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 16, "note": "B4", "letter": "B", "number": 7, "octaveDots": 0,  "legibility": "clear" },
+    { "position": 17, "note": "D5", "letter": "D", "number": 2, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 18, "note": "F5", "letter": "F", "number": 4, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 19, "note": "A5", "letter": "A", "number": 6, "octaveDots": 1,  "legibility": "clear" },
+    { "position": 20, "note": "C6", "letter": "C", "number": 1, "octaveDots": 2,  "legibility": "clear" },
+    { "position": 21, "note": "E6", "letter": "E", "number": 3, "octaveDots": 2,  "legibility": "clear" }
+  ]
+}

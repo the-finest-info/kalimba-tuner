@@ -1,6 +1,6 @@
 # Workspace Guidelines & Rules
 
-kalimba-tuner greets. This file holds the project's facts and rules; the workflows are skills in `.agents/skills/`.
+kalimba-tuner tunes a 21-key kalimba on a Mac. This file holds the project's facts and rules; the workflows are skills in `.agents/skills/`.
 
 ## How to Work Here
 
@@ -19,6 +19,7 @@ kalimba-tuner greets. This file holds the project's facts and rules; the workflo
 | Release | [release](.agents/skills/release/SKILL.md) |
 | Commands, test tooling | [toolchain](.agents/skills/toolchain/SKILL.md) |
 | Specification layout and rules | [spec-system](.agents/skills/spec-system/SKILL.md) |
+| Architecture: set up, change, decide | [architecture-adopt](.agents/skills/architecture-adopt/SKILL.md), [update-architecture](.agents/skills/update-architecture/SKILL.md), [create-architecture-decision](.agents/skills/create-architecture-decision/SKILL.md) |
 
 **Testing: blackbox tests as the final step**, without acceptance scenarios; the blackbox level tests the critical user journeys as the toolchain profile describes.
 
@@ -41,6 +42,12 @@ kalimba-tuner greets. This file holds the project's facts and rules; the workflo
 | `.` (Go, command line) | [go-task](.agents/skills/toolchain/go-task/PROFILE.md) |
 
 The contract tasks are defined in `Taskfile.yml`; there is no `version` task (the version is the release tag) and no `dist` task (no release artifacts besides the documentation).
+
+### Architecture
+
+Architecture: architecture overview (`architecture-web.adoc`).
+
+The project has opted in; the overview does not exist yet. It is set up with [architecture-adopt](.agents/skills/architecture-adopt/SKILL.md) after the first requirements of the tuner are reviewed, before their technical specifications are written. From then on, new requirements go through [update-architecture](.agents/skills/update-architecture/SKILL.md).
 
 ### Definition of Done
 
