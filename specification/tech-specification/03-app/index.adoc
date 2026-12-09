@@ -3,7 +3,11 @@
 The app model, the views, the reference tone and the headless mode, in `KalimbaTuner`.
 
 include::TS-3.1-app-model.adoc[]
+
 include::TS-3.2-tuning-view.adoc[]
+
 include::TS-3.3-reference-tone.adoc[]
+
 include::TS-3.4-splash-settings-summary.adoc[]
+
 include::TS-3.5-headless-mode.adoc[]

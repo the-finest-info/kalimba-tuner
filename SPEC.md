@@ -7,6 +7,9 @@ The sections live in separate files; `SPEC.md §n` refers to the file numbered `
 to item `m` in it.
 
 - [§1 Needs](specification/stakeholder/01-needs.md)
+- 
 - [§2 Constraints](specification/stakeholder/02-constraints.md)
+- 
 - [§3 Evidence](specification/stakeholder/03-evidence.md)
+- 
 - [§4 Out of Scope](specification/stakeholder/04-out-of-scope.md)

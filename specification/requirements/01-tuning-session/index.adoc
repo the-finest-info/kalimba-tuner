@@ -4,6 +4,9 @@ How the app leads the owner through the 21 keys of the kalimba, key by key, and 
 at the end.
 
 include::FR-1.1-guided-order.adoc[]
+
 include::FR-1.2-automatic-advance.adoc[]
+
 include::FR-1.3-free-navigation.adoc[]
+
 include::FR-1.4-summary.adoc[]

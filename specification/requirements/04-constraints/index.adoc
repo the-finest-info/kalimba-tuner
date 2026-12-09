@@ -4,8 +4,13 @@ The limits the stakeholder sets for the platform, the technology, privacy, langu
 delivery, and the precision of the measurement.
 
 include::NFR-1-platform.adoc[]
+
 include::NFR-2-technology.adoc[]
+
 include::NFR-3-offline.adoc[]
+
 include::NFR-4-language.adoc[]
+
 include::NFR-5-precision.adoc[]
+
 include::NFR-6-published-app.adoc[]

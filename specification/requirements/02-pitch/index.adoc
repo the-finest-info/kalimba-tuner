@@ -3,7 +3,11 @@
 How the app hears the kalimba, what it compares the sound with and what it tells the owner.
 
 include::FR-2.1-deviation.adoc[]
+
 include::FR-2.2-tolerance.adoc[]
+
 include::FR-2.3-reference-pitch.adoc[]
+
 include::FR-2.4-adjustment-hint.adoc[]
+
 include::FR-2.5-microphone.adoc[]
